@@ -1,0 +1,1278 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>OccasionIQ – Der intelligente Ankaufsentscheid</title>
+<meta name="description" content="OccasionIQ bewertet Occasionen in Sekunden. Scan, Score, Entscheid. Die App fuer den Schweizer Occasionshandel.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Syne:wght@700;800&family=Space+Grotesk:wght@300;400;500;600;700&family=DM+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#06080C;--bg2:#0A0E14;--bg3:#111720;--bg4:#1A2332;--text:#F0F4F8;--text2:rgba(240,244,248,.65);--text3:rgba(240,244,248,.35);--green:#00E87A;--green2:#00C066;--greenGlow:rgba(0,232,122,.15);--greenBd:rgba(0,232,122,.25);--orange:#FFB547;--red:#FF4D4D;--border:rgba(255,255,255,.06)}
+*{margin:0;padding:0;box-sizing:border-box}::selection{background:var(--green);color:var(--bg)}
+html{scroll-behavior:smooth}
+body{font-family:'Space Grotesk',system-ui,sans-serif;background:var(--bg);color:var(--text);overflow-x:hidden;-webkit-font-smoothing:antialiased}
+
+/* NAV */
+nav{position:fixed;top:0;left:0;right:0;z-index:100;padding:16px 0;transition:all .3s}
+nav.scrolled{background:rgba(6,8,12,.92);backdrop-filter:blur(20px);border-bottom:1px solid var(--border)}
+.nav-inner{max-width:1200px;margin:0 auto;padding:0 32px;display:flex;justify-content:space-between;align-items:center}
+.logo{font-family:'Syne',sans-serif;font-weight:800;font-size:22px;letter-spacing:-.03em;color:var(--text)}.logo span{color:var(--green)}
+.nav-links{display:flex;gap:32px;align-items:center}
+.nav-links a{color:var(--text2);text-decoration:none;font-size:14px;font-weight:500;transition:color .2s}.nav-links a:hover{color:var(--green)}
+.nav-cta{background:var(--green);color:var(--bg);padding:10px 24px;border-radius:8px;font-weight:600;font-size:14px;text-decoration:none;transition:all .2s;border:none;cursor:pointer}.nav-cta:hover{background:#00FF88;transform:translateY(-1px);box-shadow:0 4px 20px rgba(0,232,122,.3)}
+
+/* HERO */
+.hero{min-height:100vh;display:flex;align-items:center;position:relative;overflow:hidden;padding:120px 0 80px}
+.hero::before{content:'';position:absolute;top:-200px;right:-200px;width:800px;height:800px;background:radial-gradient(circle,rgba(0,232,122,.08) 0%,transparent 70%);pointer-events:none}
+.hero::after{content:'';position:absolute;bottom:-300px;left:-200px;width:600px;height:600px;background:radial-gradient(circle,rgba(0,232,122,.04) 0%,transparent 70%);pointer-events:none}
+.hero-inner{max-width:1200px;margin:0 auto;padding:0 32px;display:grid;grid-template-columns:1fr 1fr;gap:80px;align-items:center}
+.hero-badge{display:inline-flex;align-items:center;gap:8px;background:var(--greenGlow);border:1px solid var(--greenBd);border-radius:100px;padding:6px 16px;font-family:'DM Mono',monospace;font-size:11px;color:var(--green);font-weight:500;letter-spacing:.05em;margin-bottom:24px}
+.hero-badge::before{content:'';width:6px;height:6px;border-radius:50%;background:var(--green);animation:pulse 2s ease-in-out infinite}
+@keyframes pulse{0%,100%{opacity:1}50%{opacity:.4}}
+.hero h1{font-family:'Syne',sans-serif;font-size:clamp(40px,5vw,64px);font-weight:800;line-height:1.05;letter-spacing:-.04em;margin-bottom:20px}
+.hero h1 .accent{color:var(--green);position:relative}
+.hero h1 .accent::after{content:'';position:absolute;bottom:-2px;left:0;right:0;height:3px;background:var(--green);border-radius:2px;opacity:.4}
+.hero-sub{font-size:18px;line-height:1.6;color:var(--text2);max-width:500px;margin-bottom:36px;font-weight:400}
+.hero-actions{display:flex;gap:16px;align-items:center}
+.btn-primary{background:var(--green);color:var(--bg);padding:16px 36px;border-radius:12px;font-weight:700;font-size:16px;text-decoration:none;transition:all .25s;border:none;cursor:pointer;display:inline-flex;align-items:center;gap:8px}.btn-primary:hover{background:#00FF88;transform:translateY(-2px);box-shadow:0 8px 30px rgba(0,232,122,.25)}
+.btn-secondary{color:var(--text2);padding:16px 24px;font-size:16px;font-weight:500;text-decoration:none;transition:color .2s;display:inline-flex;align-items:center;gap:6px}.btn-secondary:hover{color:var(--green)}
+.hero-phone{position:relative;display:flex;justify-content:center}
+.phone-mock{width:280px;height:560px;background:var(--bg2);border-radius:36px;border:3px solid var(--bg4);overflow:hidden;box-shadow:0 40px 80px rgba(0,0,0,.5),0 0 0 1px rgba(255,255,255,.05);position:relative}
+.phone-mock iframe{width:100%;height:100%;border:none;border-radius:33px}
+.phone-glow{position:absolute;inset:-40px;background:radial-gradient(ellipse at center,rgba(0,232,122,.1) 0%,transparent 60%);pointer-events:none;z-index:-1}
+
+/* STATS BAR */
+.stats-bar{border-top:1px solid var(--border);border-bottom:1px solid var(--border);padding:40px 0;background:var(--bg2)}
+.stats-inner{max-width:1200px;margin:0 auto;padding:0 32px;display:grid;grid-template-columns:repeat(4,1fr);gap:32px;text-align:center}
+.stat-num{font-family:'DM Mono',monospace;font-size:36px;font-weight:700;color:var(--green);margin-bottom:4px}
+.stat-label{font-size:13px;color:var(--text3);font-weight:500;text-transform:uppercase;letter-spacing:.08em}
+
+/* FEATURES */
+.features{padding:120px 0;position:relative}
+.section-inner{max-width:1200px;margin:0 auto;padding:0 32px}
+.section-badge{font-family:'DM Mono',monospace;font-size:11px;color:var(--green);letter-spacing:.15em;text-transform:uppercase;margin-bottom:12px;font-weight:500}
+.section-title{font-family:'Syne',sans-serif;font-size:clamp(32px,4vw,48px);font-weight:800;letter-spacing:-.03em;margin-bottom:16px;line-height:1.1}
+.section-sub{font-size:17px;color:var(--text2);max-width:600px;margin-bottom:60px;line-height:1.6}
+.feature-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:20px}
+.feature-card{background:var(--bg3);border:1px solid var(--border);border-radius:20px;padding:32px;transition:all .3s;position:relative;overflow:hidden}
+.feature-card:hover{border-color:var(--greenBd);transform:translateY(-4px);box-shadow:0 20px 40px rgba(0,0,0,.3)}
+.feature-card::before{content:'';position:absolute;top:0;left:0;right:0;height:2px;background:linear-gradient(90deg,transparent,var(--green),transparent);opacity:0;transition:opacity .3s}.feature-card:hover::before{opacity:1}
+.feature-icon{width:48px;height:48px;border-radius:14px;background:var(--greenGlow);border:1px solid var(--greenBd);display:flex;align-items:center;justify-content:center;font-size:22px;margin-bottom:20px}
+.feature-title{font-family:'Syne',sans-serif;font-size:18px;font-weight:700;margin-bottom:8px;letter-spacing:-.02em}
+.feature-desc{font-size:14px;color:var(--text2);line-height:1.6}
+
+/* FLOW */
+.flow{padding:120px 0;background:var(--bg2);position:relative}
+.flow::before{content:'';position:absolute;top:0;left:50%;transform:translateX(-50%);width:1px;height:100%;background:linear-gradient(var(--border),var(--green),var(--border))}
+.flow-steps{display:flex;flex-direction:column;gap:80px;position:relative}
+.flow-step{display:grid;grid-template-columns:1fr 1fr;gap:60px;align-items:center}
+.flow-step:nth-child(even){direction:rtl}.flow-step:nth-child(even) > *{direction:ltr}
+.flow-num{font-family:'DM Mono',monospace;font-size:64px;font-weight:800;color:var(--green);opacity:.15;position:absolute;left:-40px}
+.flow-content{position:relative}
+.flow-label{font-family:'DM Mono',monospace;font-size:11px;color:var(--green);letter-spacing:.12em;text-transform:uppercase;margin-bottom:8px}
+.flow-title{font-family:'Syne',sans-serif;font-size:28px;font-weight:800;letter-spacing:-.03em;margin-bottom:12px}
+.flow-desc{font-size:15px;color:var(--text2);line-height:1.6}
+.flow-visual{background:var(--bg3);border:1px solid var(--border);border-radius:20px;padding:32px;min-height:200px;display:flex;align-items:center;justify-content:center}
+.flow-visual-inner{font-family:'DM Mono',monospace;font-size:13px;color:var(--text3);text-align:center;line-height:2}
+
+/* PRICING */
+.pricing{padding:120px 0}
+.pricing-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:20px;max-width:900px;margin:0 auto}
+.price-card{background:var(--bg3);border:1px solid var(--border);border-radius:20px;padding:32px;text-align:center;transition:all .3s}
+.price-card.featured{border-color:var(--green);background:linear-gradient(180deg,rgba(0,232,122,.06),var(--bg3));position:relative}
+.price-card.featured::before{content:'BELIEBT';position:absolute;top:-12px;left:50%;transform:translateX(-50%);background:var(--green);color:var(--bg);font-family:'DM Mono',monospace;font-size:9px;font-weight:700;letter-spacing:.1em;padding:4px 14px;border-radius:100px}
+.price-name{font-family:'DM Mono',monospace;font-size:12px;color:var(--green);letter-spacing:.1em;text-transform:uppercase;margin-bottom:16px}
+.price-amount{font-family:'Syne',sans-serif;font-size:42px;font-weight:800;letter-spacing:-.04em;margin-bottom:4px}
+.price-period{font-size:13px;color:var(--text3);margin-bottom:24px}
+.price-features{list-style:none;text-align:left;margin-bottom:28px}
+.price-features li{font-size:14px;color:var(--text2);padding:8px 0;border-bottom:1px solid var(--border);display:flex;align-items:center;gap:8px}
+.price-features li::before{content:'\2713';color:var(--green);font-weight:700;font-size:12px}
+.price-btn{width:100%;padding:14px;border-radius:10px;font-weight:600;font-size:14px;cursor:pointer;transition:all .2s;border:none}
+.price-btn.primary{background:var(--green);color:var(--bg)}.price-btn.primary:hover{background:#00FF88}
+.price-btn.outline{background:transparent;border:1px solid var(--border);color:var(--text2)}.price-btn.outline:hover{border-color:var(--green);color:var(--green)}
+
+/* CTA */
+.cta{padding:120px 0;text-align:center;position:relative}
+.cta::before{content:'';position:absolute;top:50%;left:50%;transform:translate(-50%,-50%);width:600px;height:400px;background:radial-gradient(ellipse,rgba(0,232,122,.08),transparent);pointer-events:none}
+.cta-title{font-family:'Syne',sans-serif;font-size:clamp(36px,4vw,52px);font-weight:800;letter-spacing:-.04em;margin-bottom:16px}
+.cta-sub{font-size:17px;color:var(--text2);max-width:500px;margin:0 auto 40px;line-height:1.6}
+.cta-form{display:flex;gap:12px;max-width:460px;margin:0 auto}
+.cta-input{flex:1;background:var(--bg3);border:1px solid var(--border);border-radius:10px;padding:16px 20px;font-family:'Space Grotesk',sans-serif;font-size:15px;color:var(--text);outline:none;transition:border-color .2s}.cta-input:focus{border-color:var(--green)}
+.cta-input::placeholder{color:var(--text3)}
+
+/* FOOTER */
+footer{border-top:1px solid var(--border);padding:40px 0;background:var(--bg2)}
+.footer-inner{max-width:1200px;margin:0 auto;padding:0 32px;display:flex;justify-content:space-between;align-items:center}
+.footer-links{display:flex;gap:24px}
+.footer-links a{color:var(--text3);text-decoration:none;font-size:13px;transition:color .2s}.footer-links a:hover{color:var(--green)}
+.footer-copy{font-size:12px;color:var(--text3)}
+
+/* MOBILE */
+@media(max-width:768px){
+  .hero-inner{grid-template-columns:1fr;gap:40px;text-align:center}
+  .hero-sub{margin-left:auto;margin-right:auto}
+  .hero-actions{justify-content:center;flex-wrap:wrap}
+  .stats-inner{grid-template-columns:repeat(2,1fr);gap:20px}
+  .feature-grid{grid-template-columns:1fr}
+  .flow-step{grid-template-columns:1fr}
+  .flow-step:nth-child(even){direction:ltr}
+  .flow::before{display:none}
+  .pricing-grid{grid-template-columns:1fr!important;max-width:400px!important}
+  .nav-links{display:none}
+  .cta-form{flex-direction:column}
+  .footer-inner{flex-direction:column;gap:16px;text-align:center}
+  .phone-mock{width:240px;height:480px}
+}
+
+/* ANIMATIONS */
+.fade-up{opacity:0;transform:translateY(30px);transition:all .6s cubic-bezier(.16,1,.3,1)}
+.fade-up.visible{opacity:1;transform:translateY(0)}
+.delay-1{transition-delay:.1s}.delay-2{transition-delay:.2s}.delay-3{transition-delay:.3s}.delay-4{transition-delay:.4s}
+</style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav id="nav">
+  <div class="nav-inner">
+    <div class="logo">Occasion<span>IQ</span></div>
+    <div class="nav-links">
+      <a href="#features">Features</a>
+      <a href="#ablauf">So funktioniert's</a>
+      <a href="#pricing">Pricing</a>
+      <a href="#demo">Demo</a>
+      <a href="#kontakt" class="nav-cta">Kontakt</a>
+    </div>
+  </div>
+</nav>
+
+<!-- HERO -->
+<section class="hero">
+  <div class="hero-inner">
+    <div class="fade-up">
+      <div class="hero-badge">Swiss Made &middot; F&uuml;r den Occasionshandel</div>
+      <h1>Der <span class="accent">intelligente</span> Ankaufsentscheid.</h1>
+      <p class="hero-sub">OccasionIQ bewertet Occasionen in Sekunden. Chassisnummer scannen, Bewertung erhalten, fundiert entscheiden. Die App f&uuml;r den Schweizer Automobilhandel.</p>
+      <div class="hero-actions">
+        <a href="#kontakt" class="btn-primary">Demo anfragen &rarr;</a>
+        <a href="#demo" class="btn-secondary">Live testen &darr;</a>
+      </div>
+    </div>
+    <div class="hero-phone fade-up delay-2">
+      <div class="phone-glow"></div>
+      <div class="phone-mock" id="demoPhone">
+        <div style="display:flex;align-items:center;justify-content:center;height:100%;flex-direction:column;gap:12px;padding:20px">
+          <div style="font-family:Syne,sans-serif;font-size:32px;font-weight:800;color:var(--green)">IQ</div>
+          <div style="font-size:13px;color:var(--text2);text-align:center">Interaktive Demo<br>weiter unten &darr;</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- STATS -->
+<section class="stats-bar">
+  <div class="stats-inner">
+    <div class="fade-up"><div class="stat-num">316</div><div class="stat-label">Modelle hinterlegt</div></div>
+    <div class="fade-up delay-1"><div class="stat-num">34</div><div class="stat-label">Marken abgedeckt</div></div>
+    <div class="fade-up delay-2"><div class="stat-num">&lt;5s</div><div class="stat-label">Scan bis Bewertung</div></div>
+    <div class="fade-up delay-3"><div class="stat-num">4</div><div class="stat-label">Ebenen Pricing</div></div>
+  </div>
+</section>
+
+<!-- FEATURES -->
+<section class="features" id="features">
+  <div class="section-inner">
+    <div class="section-badge fade-up">Features</div>
+    <h2 class="section-title fade-up">Alles f&uuml;r den<br>Ankaufsentscheid.</h2>
+    <p class="section-sub fade-up">Von der Bewertung bis zur Auswertung. OccasionIQ deckt den gesamten Occasionshandel-Workflow ab.</p>
+    <div class="feature-grid">
+      <div class="feature-card fade-up">
+        <div class="feature-icon">&#x1F4F7;</div>
+        <div class="feature-title">Scan &amp; Bewertung</div>
+        <div class="feature-desc">Chassisnummer scannen, Eurotax-Daten abrufen, Bewertung erhalten. Oder manuell erfassen f&uuml;r &auml;ltere Fahrzeuge.</div>
+      </div>
+      <div class="feature-card fade-up delay-1">
+        <div class="feature-icon">&#x1F4CA;</div>
+        <div class="feature-title">Kaufscore 1&ndash;10</div>
+        <div class="feature-desc">Gewichteter Score aus Marge, Standtage-Prognose und Marktdaten. Auf einen Blick sehen ob sich der Ankauf lohnt.</div>
+      </div>
+      <div class="feature-card fade-up delay-2">
+        <div class="feature-icon">&#x1F4B0;</div>
+        <div class="feature-title">4-Ebenen Pricing</div>
+        <div class="feature-desc">Eurotax-Basis, Fahrzeugfaktoren, H&auml;ndlerprofil und reale Kosten. Empfohlene Ein- und Verkaufspreise auf Knopfdruck.</div>
+      </div>
+      <div class="feature-card fade-up">
+        <div class="feature-icon">&#x23F3;</div>
+        <div class="feature-title">Pricing Alerts</div>
+        <div class="feature-desc">Automatische Erinnerungen zur Preisanpassung basierend auf Standtagen. Preisb&auml;nder und Reduktionsvorschl&auml;ge.</div>
+      </div>
+      <div class="feature-card fade-up delay-1">
+        <div class="feature-icon">&#x1F4CB;</div>
+        <div class="feature-title">Lager &amp; Auswertungen</div>
+        <div class="feature-desc">Kompletter Lagerbestand, Verkaufshistorie, Gewinnspannen-Analyse. Verkaufte und gekaufte Fahrzeuge mit Zeitraumfilter.</div>
+      </div>
+      <div class="feature-card fade-up delay-2">
+        <div class="feature-icon">&#x2699;&#xFE0F;</div>
+        <div class="feature-title">Dynamische Matrix</div>
+        <div class="feature-desc">Alle Bewertungsfaktoren &uuml;ber ein Admin-Panel anpassbar. Keine Code-&Auml;nderungen n&ouml;tig. Reset auf Defaults jederzeit.</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- FLOW -->
+<section class="flow" id="ablauf">
+  <div class="section-inner">
+    <div class="section-badge fade-up" style="text-align:center">So funktioniert's</div>
+    <h2 class="section-title fade-up" style="text-align:center">Scan. Score. Entscheid.</h2>
+    <p class="section-sub fade-up" style="text-align:center;margin-left:auto;margin-right:auto">Drei Schritte vom Fahrzeug zum fundierten Ankaufsentscheid.</p>
+    <div class="flow-steps">
+      <div class="flow-step fade-up">
+        <div class="flow-content">
+          <div class="flow-label">Schritt 1</div>
+          <div class="flow-title">Scannen oder erfassen</div>
+          <div class="flow-desc">Chassisnummer mit der Kamera scannen. Die Fahrzeugdaten werden automatisch von Eurotax abgerufen. F&uuml;r &auml;ltere Fahrzeuge: manuell erfassen mit allen Pflichtfeldern.</div>
+        </div>
+        <div class="flow-visual">
+          <div class="flow-visual-inner">VIN: WBA8E1C50JA123456<br><span style="color:var(--green)">&#x2713;</span> Eurotax-Daten geladen<br><span style="color:var(--green)">&#x2713;</span> BMW 320i xDrive erkannt<br><span style="color:var(--green)">&#x2713;</span> Bewertung berechnet</div>
+        </div>
+      </div>
+      <div class="flow-step fade-up">
+        <div class="flow-content">
+          <div class="flow-label">Schritt 2</div>
+          <div class="flow-title">Bewertung erhalten</div>
+          <div class="flow-desc">OccasionIQ berechnet den empfohlenen Ein- und Verkaufspreis, die Gewinnspanne und den Kaufscore von 1&ndash;10. Basierend auf Eurotax, Fahrzeugfaktoren und eurem H&auml;ndlerprofil.</div>
+        </div>
+        <div class="flow-visual">
+          <div class="flow-visual-inner">EP: <span style="color:var(--text)">CHF 29'400</span><br>VP: <span style="color:var(--text)">CHF 34'800</span><br>Marge: <span style="color:var(--green)">CHF 5'400</span><br>Score: <span style="color:var(--green);font-size:18px;font-weight:700">8.2</span> / 10</div>
+        </div>
+      </div>
+      <div class="flow-step fade-up">
+        <div class="flow-content">
+          <div class="flow-label">Schritt 3</div>
+          <div class="flow-title">Entscheiden &amp; verwalten</div>
+          <div class="flow-desc">Fahrzeug ins Lager &uuml;bernehmen, Preise anpassen, Alerts erhalten. Beim Verkauf: effektiven VP, Garantiekosten und Aufbereitung erfassen. Auswertungen &uuml;ber alle Transaktionen.</div>
+        </div>
+        <div class="flow-visual">
+          <div class="flow-visual-inner">&#x1F4C8; Verkauft: 12 Fzg.<br>&#x1F4B0; Gesamtgewinn: <span style="color:var(--green)">CHF 58'400</span><br>&#x23F3; &Oslash; Standtage: 34 T.<br>&#x1F3AF; &Oslash; Marge: 14.2%</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- PRICING -->
+<section class="pricing" id="pricing">
+  <div class="section-inner" style="text-align:center">
+    <div class="section-badge fade-up">Pricing</div>
+    <h2 class="section-title fade-up">Einfach. Transparent.</h2>
+    <p class="section-sub fade-up" style="margin-left:auto;margin-right:auto">Alle Pakete beinhalten den vollen Funktionsumfang. Unterschied: Anzahl Benutzer.</p>
+    <div class="pricing-grid" style="grid-template-columns:repeat(4,1fr);max-width:1100px">
+      <div class="price-card fade-up">
+        <div class="price-name">Starter</div>
+        <div class="price-amount">CHF 149</div>
+        <div class="price-period">pro Monat</div>
+        <ul class="price-features">
+          <li>2 Benutzer</li>
+          <li>Alle Features</li>
+          <li>Eurotax-Anbindung</li>
+          <li>E-Mail Support</li>
+        </ul>
+        <button class="price-btn outline">Anfragen</button>
+      </div>
+      <div class="price-card featured fade-up delay-1">
+        <div class="price-name">Professional</div>
+        <div class="price-amount">CHF 399</div>
+        <div class="price-period">pro Monat</div>
+        <ul class="price-features">
+          <li>5 Benutzer</li>
+          <li>Alle Features</li>
+          <li>Eurotax-Anbindung</li>
+          <li>Matrix-Administration</li>
+          <li>Priority Support</li>
+        </ul>
+        <button class="price-btn primary">Anfragen</button>
+      </div>
+      <div class="price-card fade-up delay-2">
+        <div class="price-name">Enterprise</div>
+        <div class="price-amount">CHF 799</div>
+        <div class="price-period">pro Monat</div>
+        <ul class="price-features">
+          <li>15 Benutzer</li>
+          <li>Alle Features</li>
+          <li>Dedicated Support</li>
+          <li>Custom Integrationen</li>
+          <li>SLA</li>
+        </ul>
+        <button class="price-btn outline">Anfragen</button>
+      </div>
+      <div class="price-card fade-up delay-3">
+        <div class="price-name">National</div>
+        <div class="price-amount">Auf Anfrage</div>
+        <div class="price-period">f&uuml;r Gruppen &amp; Ketten</div>
+        <ul class="price-features">
+          <li>Unbegrenzte Benutzer</li>
+          <li>Alle Features</li>
+          <li>Dedicated Account Manager</li>
+          <li>Custom Integrationen</li>
+          <li>SLA &amp; Onboarding</li>
+        </ul>
+        <button class="price-btn outline">Kontakt</button>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- DEMO -->
+<section id="demo" style="padding:80px 0 120px">
+  <div class="section-inner" style="text-align:center">
+    <div class="section-badge fade-up">Live Demo</div>
+    <h2 class="section-title fade-up">Jetzt ausprobieren.</h2>
+    <p class="section-sub fade-up" style="margin-left:auto;margin-right:auto">Interaktive Simulation der App. Klickt euch durch den Scan-Flow, das Lager und die Auswertungen.</p>
+    <div class="fade-up delay-1" style="display:flex;justify-content:center;margin-top:40px">
+      <div style="position:relative">
+        <div style="position:absolute;inset:-60px;background:radial-gradient(ellipse,rgba(0,232,122,.08),transparent);pointer-events:none;border-radius:50%"></div>
+        <iframe srcdoc="<!DOCTYPE html>
+<html lang=&quot;de&quot;>
+<head>
+<meta charset=&quot;UTF-8&quot;>
+<meta name=&quot;viewport&quot; content=&quot;width=device-width, initial-scale=1.0&quot;>
+<title>OccasionIQ</title>
+<link href=&quot;https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600&amp;family=Syne:wght@700;800&amp;family=DM+Mono:wght@400;500&amp;display=swap&quot; rel=&quot;stylesheet&quot;>
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{background:#06080C;font-family:'Space Grotesk',sans-serif;display:flex;justify-content:center;align-items:center;min-height:100vh;padding:16px}
+.phone{width:375px;height:720px;background:#0A0E14;border-radius:36px;overflow:hidden;border:3px solid #243044;display:flex;flex-direction:column;position:relative;box-shadow:0 20px 60px rgba(0,0,0,.6)}
+.scr{flex:1;display:flex;flex-direction:column;padding-bottom:56px;overflow:hidden}
+.top{background:#111720;padding:12px 18px;border-bottom:1px solid rgba(255,255,255,.07);flex-shrink:0}
+.sb{flex:1;overflow-y:auto;padding:14px}
+.sb::-webkit-scrollbar{width:3px}.sb::-webkit-scrollbar-thumb{background:rgba(255,255,255,.12)}
+.tbar{height:56px;background:#111720;border-top:1px solid rgba(255,255,255,.07);display:flex;align-items:center;justify-content:space-around;position:absolute;bottom:0;left:0;right:0;z-index:10}
+.tb{display:flex;flex-direction:column;align-items:center;gap:3px;cursor:pointer;padding:4px 10px;position:relative}
+.tb svg{width:20px;height:20px;opacity:.5;color:rgba(240,244,248,.6)}.tb.a svg{opacity:1;color:#00E87A}
+.tb span{font-family:'DM Mono',monospace;font-size:7px;color:rgba(240,244,248,.35);letter-spacing:.08em;text-transform:uppercase}.tb.a span{color:#00E87A}
+.bdg{position:absolute;top:-2px;right:-2px;background:#FF4D4D;color:#fff;font-size:7px;min-width:14px;height:14px;border-radius:7px;display:flex;align-items:center;justify-content:center;font-weight:700}
+.ey{font-family:'DM Mono',monospace;font-size:10px;color:#00E87A;letter-spacing:.15em;text-transform:uppercase;margin-bottom:3px}
+.tt{font-family:'Syne',sans-serif;font-size:18px;font-weight:800;color:#F0F4F8;letter-spacing:-.02em}
+.sl{font-family:'DM Mono',monospace;font-size:9px;color:rgba(240,244,248,.35);letter-spacing:.12em;text-transform:uppercase;margin:12px 0 6px}
+.card{background:#1A2332;border:1px solid rgba(255,255,255,.07);border-radius:14px;padding:12px;margin-bottom:10px;cursor:pointer}
+.bp{width:100%;background:#00E87A;border:none;border-radius:10px;padding:12px;text-align:center;color:#0A0E14;font-family:'Space Grotesk',sans-serif;font-size:13px;font-weight:600;cursor:pointer;margin-bottom:6px}
+.bp.dis{background:#1A2332;color:rgba(240,244,248,.35);cursor:default;pointer-events:none}
+.bg{width:100%;background:rgba(0,232,122,.12);border:1px solid rgba(0,232,122,.2);border-radius:10px;padding:10px;text-align:center;color:#00E87A;font-size:12px;cursor:pointer}
+.bo{flex:1;background:transparent;border:1px solid rgba(255,255,255,.12);border-radius:10px;padding:10px;text-align:center;color:rgba(240,244,248,.6);font-size:12px;cursor:pointer}
+.sf{background:#1A2332;border:1px solid rgba(255,255,255,.12);border-radius:10px;padding:8px 12px;font-family:'Space Grotesk',sans-serif;font-size:12px;color:#F0F4F8;width:100%;outline:none;margin-bottom:10px}
+.sf:focus{border-color:#00E87A}.sf::placeholder{color:rgba(240,244,248,.35)}
+.inf{background:#243044;border:1px solid rgba(255,255,255,.12);border-radius:8px;padding:6px 10px;font-family:'DM Mono',monospace;font-size:12px;color:#F0F4F8;width:130px;text-align:right;outline:none}
+.inf:focus{border-color:#00E87A}
+.tile{background:#1A2332;border:1px solid rgba(255,255,255,.07);border-radius:14px;padding:12px 14px;margin-bottom:8px;display:flex;justify-content:space-between;align-items:center}
+.mc{display:flex;gap:6px;flex-wrap:wrap;margin-bottom:8px}
+.mch{display:flex;align-items:center;gap:4px;background:rgba(0,232,122,.12);border:1px solid rgba(0,232,122,.3);border-radius:100px;padding:3px 10px;font-family:'DM Mono',monospace;font-size:10px;color:#00E87A;cursor:pointer}
+</style>
+</head>
+<body>
+<div class=&quot;phone&quot; id=&quot;app&quot;></div>
+
+<script>
+// === ENGINE ===
+var AF={1:-.06,2:-.03,3:0},HT={markenvertretung:0,freier_haendler:-.09,einzelperson:-.15};
+var GF={klein:0,mittel:.02,gross:.03},SHF=.01;
+var GAF={0:0,3:-.04,6:-.03,9:-.02,12:-.01,24:.01};
+var MF={'BMW|320i xDrive':.03,'VW|Golf 2.0 TDI':.03,'Audi|A4 Avant 40 TDI':.03,'Mercedes|C 220d AMG':.03,'Skoda|Octavia Combi 2.0 TSI':.04};
+var AUF={basis:-.02,m_sport:.04,amg_line:.04,s_line:.03,r_line:.03,style:.02};
+var ALLR=.03, DIRK=-.15;
+var PBD=[{b:25000,r:500},{b:55000,r:1000},{b:85000,r:2000},{b:99000,r:2500},{b:999999,r:3000}];
+
+function r100(v){return Math.round(v/100)*100}
+function fmt(v){return v==null?'CHF -':'CHF '+Number(v).toLocaleString('de-CH')}
+function fK(v){return v?v.toLocaleString('de-CH'):'0'}
+function gRed(vp){for(var i=0;i<PBD.length;i++)if(vp<=PBD[i].b)return PBD[i].r;return 3000}
+
+function calc(c,s){
+  var fz=(MF[c.mk+'|'+c.md]||0)+(c.i4?ALLR:0)+(AUF[c.ak_key]||0)+(AF[s.aufb]||0)+(c.di?DIRK:0);
+  var tf=HT[s.typ]||0;
+  if(s.typ==='markenvertretung'&amp;&amp;!s.marken.includes(c.mk))tf=HT.freier_haendler;
+  var hp=tf+(GF[s.gr]||0)+(s.sh?SHF:0)+(GAF[s.gar]||0);
+  var ep=r100(c.eEP*(1+fz)),vp=r100(r100(c.eVP*(1+fz))*(1+hp));
+  var k=c.aufbK||0,epE=ep-k,mg=vp-ep;
+  var mp=vp>0?Math.round((mg/vp)*1000)/10:0;
+  var sc=mp>=15?8.2:mp>=10?6.5:mp>=5?4.8:3;
+  return {ep:ep,epE:epE,vp:vp,mg:mg,mp:mp,sc:sc}
+}
+
+function stCol(t){return t<60?['#00E87A','rgba(0,232,122,.12)','rgba(0,232,122,.3)']:t<=90?['#FFB547','rgba(255,181,71,.12)','rgba(255,181,71,.3)']:['#FF4D4D','rgba(255,77,77,.12)','rgba(255,77,77,.3)']}
+function scCol(s){var r=s>=7?['#00E87A','Sehr Gut']:s>=4?['#FFB547','Mittel']:['#FF4D4D','Schlecht'];return r}
+
+// === STATE ===
+var SET={typ:'markenvertretung',gr:'mittel',sh:true,gar:6,aufb:2,marken:['BMW','Audi'],uK:['U 12345','U 12346']};
+var MOCK={mk:'BMW',md:'320i xDrive',gt:'Automat',i4:true,ak:'M Sport',ak_key:'m_sport',tr:'Benzin',ka:'Limousine',eEP:26500,eVP:31800,progSt:22};
+var L=[
+  {id:'L1',mk:'BMW',md:'320i xDrive',jr:2021,km:48200,gt:'Automat',i4:true,ak_key:'m_sport',ak:'M Sport',tr:'Benzin',ka:'Limousine',eEP:26500,eVP:31800,st:18,ein:'24.03.2025',ivs:'03.2021',s:'ok',aufbK:0,di:false,einst:0},
+  {id:'L2',mk:'VW',md:'Golf 2.0 TDI',jr:2022,km:31800,gt:'DSG',i4:false,ak_key:'r_line',ak:'R-Line',tr:'Diesel',ka:'Limousine',eEP:27800,eVP:33200,st:14,ein:'28.03.2025',ivs:'06.2022',s:'ok',aufbK:0,di:false,einst:0},
+  {id:'L3',mk:'Audi',md:'A4 Avant 40 TDI',jr:2020,km:62000,gt:'Automat',i4:true,ak_key:'s_line',ak:'S line',tr:'Diesel',ka:'Kombi',eEP:22500,eVP:26800,st:72,ein:'10.02.2025',ivs:'01.2020',s:'ok',aufbK:0,di:false,einst:0},
+  {id:'L4',mk:'Mercedes',md:'C 220d AMG',jr:2019,km:88000,gt:'Automat',i4:false,ak_key:'amg_line',ak:'AMG Line',tr:'Diesel',ka:'Limousine',eEP:30200,eVP:36200,st:95,ein:'10.01.2025',ivs:'09.2019',s:'ok',aufbK:0,di:false,einst:0},
+  {id:'L5',mk:'Skoda',md:'Octavia Combi 2.0 TSI',jr:2021,km:44000,gt:'DSG',i4:true,ak_key:'style',ak:'Style',tr:'Benzin',ka:'Kombi',eEP:18500,eVP:23000,st:63,ein:'09.02.2025',ivs:'04.2021',s:'res',aufbK:0,di:false,einst:0}
+];
+var G=[];
+var V=[];
+var tab='scan',vw=null,sel=null,newVP=null;
+var sIVS='',sKM='',sKo='0',sDI=false,sSt=0,sApi=null;
+var srcS='',srcL='',showMP=false,togDet=false;
+var rTab='verkauft';
+var rVon='01.01.2025',rBis=new Date().toLocaleDateString('de-CH');
+// Manual entry state
+var mChassis='',mMarke='',mModell='',mModellBez='',mIVS='',mKM='',mGetriebe='Automat',mTreibstoff='benzin',mKarosserie='limousine',mFarbe='',mDI=false,mAufbK='0',mEP='',mVP='',mAntrieb='frontantrieb';
+var ddField=null,ddSearch='',ddOptions=[];
+var SIM_MARKEN=[&quot;Alfa Romeo&quot;,&quot;Audi&quot;,&quot;BMW&quot;,&quot;BYD&quot;,&quot;Citro\u00EBn&quot;,&quot;Cupra&quot;,&quot;DS&quot;,&quot;Dacia&quot;,&quot;Fiat&quot;,&quot;Ford&quot;,&quot;Honda&quot;,&quot;Hyundai&quot;,&quot;Jeep&quot;,&quot;Kia&quot;,&quot;Land Rover&quot;,&quot;MG&quot;,&quot;Mazda&quot;,&quot;Mercedes&quot;,&quot;Mini&quot;,&quot;Mitsubishi&quot;,&quot;Nissan&quot;,&quot;Opel&quot;,&quot;Peugeot&quot;,&quot;Polestar&quot;,&quot;Porsche&quot;,&quot;Renault&quot;,&quot;Seat&quot;,&quot;Skoda&quot;,&quot;Subaru&quot;,&quot;Suzuki&quot;,&quot;Tesla&quot;,&quot;Toyota&quot;,&quot;VW&quot;,&quot;Volvo&quot;];
+var SIM_FARBEN=[&quot;Schwarz&quot;,&quot;Schwarz Metallic&quot;,&quot;Weiss&quot;,&quot;Weiss Metallic&quot;,&quot;Silber&quot;,&quot;Silber Metallic&quot;,&quot;Grau&quot;,&quot;Grau Metallic&quot;,&quot;Blau&quot;,&quot;Blau Metallic&quot;,&quot;Dunkelblau Metallic&quot;,&quot;Rot&quot;,&quot;Rot Metallic&quot;,&quot;Bordeaux Metallic&quot;,&quot;Gr\u00FCn&quot;,&quot;Gr\u00FCn Metallic&quot;,&quot;Braun&quot;,&quot;Braun Metallic&quot;,&quot;Beige&quot;,&quot;Gold Metallic&quot;,&quot;Orange&quot;,&quot;Gelb&quot;];
+var SIM_MODELS={&quot;BMW&quot;:[&quot;1er&quot;,&quot;2er Active Tourer&quot;,&quot;2er Coupé&quot;,&quot;2er Gran Coupé&quot;,&quot;3er&quot;,&quot;4er&quot;,&quot;4er Gran Coupé&quot;,&quot;5er&quot;,&quot;5er Touring&quot;,&quot;6er GT&quot;,&quot;7er&quot;,&quot;8er&quot;,&quot;X1&quot;,&quot;X2&quot;,&quot;X3&quot;,&quot;X4&quot;,&quot;X5&quot;,&quot;X6&quot;,&quot;X7&quot;,&quot;Z4&quot;,&quot;i4&quot;,&quot;i5&quot;,&quot;i7&quot;,&quot;iX&quot;,&quot;iX1&quot;,&quot;iX3&quot;],&quot;Mercedes&quot;:[&quot;A-Klasse&quot;,&quot;B-Klasse&quot;,&quot;C-Klasse&quot;,&quot;C-Klasse T&quot;,&quot;CLA&quot;,&quot;CLA Shooting Brake&quot;,&quot;CLE&quot;,&quot;E-Klasse&quot;,&quot;E-Klasse T&quot;,&quot;EQA&quot;,&quot;EQB&quot;,&quot;EQC&quot;,&quot;EQE&quot;,&quot;EQS&quot;,&quot;G-Klasse&quot;,&quot;GLA&quot;,&quot;GLB&quot;,&quot;GLC&quot;,&quot;GLC Coupé&quot;,&quot;GLE&quot;,&quot;GLE Coupé&quot;,&quot;GLS&quot;,&quot;S-Klasse&quot;,&quot;V-Klasse&quot;],&quot;Audi&quot;:[&quot;A1&quot;,&quot;A3&quot;,&quot;A3 Sportback&quot;,&quot;A4&quot;,&quot;A4 Avant&quot;,&quot;A5&quot;,&quot;A5 Sportback&quot;,&quot;A6&quot;,&quot;A6 Avant&quot;,&quot;A7&quot;,&quot;A8&quot;,&quot;Q2&quot;,&quot;Q3&quot;,&quot;Q3 Sportback&quot;,&quot;Q4 e-tron&quot;,&quot;Q5&quot;,&quot;Q5 Sportback&quot;,&quot;Q7&quot;,&quot;Q8&quot;,&quot;R8&quot;,&quot;TT&quot;,&quot;e-tron&quot;,&quot;e-tron GT&quot;],&quot;VW&quot;:[&quot;Arteon&quot;,&quot;Caddy&quot;,&quot;California&quot;,&quot;Golf&quot;,&quot;Golf Variant&quot;,&quot;ID. Buzz&quot;,&quot;ID.3&quot;,&quot;ID.4&quot;,&quot;ID.5&quot;,&quot;ID.7&quot;,&quot;Multivan&quot;,&quot;Passat&quot;,&quot;Passat Variant&quot;,&quot;Polo&quot;,&quot;T-Cross&quot;,&quot;T-Roc&quot;,&quot;T-Roc Cabriolet&quot;,&quot;Taigo&quot;,&quot;Tiguan&quot;,&quot;Tiguan Allspace&quot;,&quot;Touareg&quot;,&quot;up!&quot;],&quot;Skoda&quot;:[&quot;Elroq&quot;,&quot;Enyaq&quot;,&quot;Enyaq Coupé&quot;,&quot;Fabia&quot;,&quot;Fabia Combi&quot;,&quot;Kamiq&quot;,&quot;Karoq&quot;,&quot;Kodiaq&quot;,&quot;Octavia&quot;,&quot;Octavia Combi&quot;,&quot;Scala&quot;,&quot;Superb&quot;,&quot;Superb Combi&quot;],&quot;Seat&quot;:[&quot;Arona&quot;,&quot;Ateca&quot;,&quot;Ibiza&quot;,&quot;Leon&quot;,&quot;Leon Sportstourer&quot;,&quot;Tarraco&quot;],&quot;Cupra&quot;:[&quot;Ateca&quot;,&quot;Born&quot;,&quot;Formentor&quot;,&quot;Leon&quot;,&quot;Tavascan&quot;],&quot;Toyota&quot;:[&quot;C-HR&quot;,&quot;Corolla&quot;,&quot;Corolla Cross&quot;,&quot;Corolla Touring&quot;,&quot;GR86&quot;,&quot;Highlander&quot;,&quot;Land Cruiser&quot;,&quot;Proace&quot;,&quot;Proace City&quot;,&quot;RAV4&quot;,&quot;Supra&quot;,&quot;Yaris&quot;,&quot;Yaris Cross&quot;,&quot;bZ4X&quot;],&quot;Hyundai&quot;:[&quot;Bayon&quot;,&quot;Ioniq 5&quot;,&quot;Ioniq 6&quot;,&quot;Kona&quot;,&quot;Kona Electric&quot;,&quot;Santa Fe&quot;,&quot;Staria&quot;,&quot;Tucson&quot;,&quot;i10&quot;,&quot;i20&quot;,&quot;i30&quot;,&quot;i30 Kombi&quot;],&quot;Kia&quot;:[&quot;Ceed&quot;,&quot;Ceed SW&quot;,&quot;EV6&quot;,&quot;EV9&quot;,&quot;Niro&quot;,&quot;Niro EV&quot;,&quot;Picanto&quot;,&quot;ProCeed&quot;,&quot;Rio&quot;,&quot;Sorento&quot;,&quot;Sportage&quot;,&quot;Stonic&quot;],&quot;Volvo&quot;:[&quot;C40 Recharge&quot;,&quot;EX30&quot;,&quot;EX40&quot;,&quot;EX90&quot;,&quot;S60&quot;,&quot;S90&quot;,&quot;V60&quot;,&quot;V60 Cross Country&quot;,&quot;V90&quot;,&quot;V90 Cross Country&quot;,&quot;XC40&quot;,&quot;XC60&quot;,&quot;XC90&quot;],&quot;Porsche&quot;:[&quot;718 Boxster&quot;,&quot;718 Cayman&quot;,&quot;911&quot;,&quot;Cayenne&quot;,&quot;Cayenne Coupé&quot;,&quot;Macan&quot;,&quot;Panamera&quot;,&quot;Taycan&quot;],&quot;Tesla&quot;:[&quot;Model 3&quot;,&quot;Model S&quot;,&quot;Model X&quot;,&quot;Model Y&quot;],&quot;Renault&quot;:[&quot;Arkana&quot;,&quot;Austral&quot;,&quot;Captur&quot;,&quot;Clio&quot;,&quot;Espace&quot;,&quot;Kangoo&quot;,&quot;Megane E-Tech&quot;,&quot;Mégane&quot;,&quot;Scenic&quot;,&quot;Zoe&quot;],&quot;Peugeot&quot;:[&quot;2008&quot;,&quot;208&quot;,&quot;3008&quot;,&quot;308&quot;,&quot;308 SW&quot;,&quot;408&quot;,&quot;5008&quot;,&quot;508&quot;,&quot;Rifter&quot;,&quot;e-2008&quot;,&quot;e-208&quot;],&quot;Citroën&quot;:[&quot;Berlingo&quot;,&quot;C3&quot;,&quot;C3 Aircross&quot;,&quot;C4&quot;,&quot;C4 X&quot;,&quot;C5 Aircross&quot;,&quot;C5 X&quot;,&quot;ë-C4&quot;],&quot;Fiat&quot;:[&quot;500&quot;,&quot;500X&quot;,&quot;500e&quot;,&quot;Doblo&quot;,&quot;Panda&quot;,&quot;Tipo&quot;],&quot;Opel&quot;:[&quot;Astra&quot;,&quot;Astra Sports Tourer&quot;,&quot;Combo Life&quot;,&quot;Corsa&quot;,&quot;Corsa-e&quot;,&quot;Crossland&quot;,&quot;Grandland&quot;,&quot;Mokka&quot;,&quot;Mokka-e&quot;,&quot;Zafira Life&quot;],&quot;Ford&quot;:[&quot;Explorer&quot;,&quot;Fiesta&quot;,&quot;Focus&quot;,&quot;Focus Turnier&quot;,&quot;Kuga&quot;,&quot;Mustang&quot;,&quot;Mustang Mach-E&quot;,&quot;Puma&quot;,&quot;Ranger&quot;,&quot;Transit Custom&quot;],&quot;Mazda&quot;:[&quot;2&quot;,&quot;3&quot;,&quot;CX-3&quot;,&quot;CX-30&quot;,&quot;CX-5&quot;,&quot;CX-60&quot;,&quot;MX-30&quot;,&quot;MX-5&quot;],&quot;Nissan&quot;:[&quot;Ariya&quot;,&quot;Juke&quot;,&quot;Leaf&quot;,&quot;Micra&quot;,&quot;Qashqai&quot;,&quot;X-Trail&quot;],&quot;Honda&quot;:[&quot;CR-V&quot;,&quot;Civic&quot;,&quot;HR-V&quot;,&quot;Jazz&quot;,&quot;ZR-V&quot;,&quot;e&quot;,&quot;e:Ny1&quot;],&quot;Subaru&quot;:[&quot;BRZ&quot;,&quot;Crosstrek&quot;,&quot;Forester&quot;,&quot;Impreza&quot;,&quot;Outback&quot;,&quot;Solterra&quot;,&quot;XV&quot;],&quot;Land Rover&quot;:[&quot;Defender&quot;,&quot;Discovery&quot;,&quot;Discovery Sport&quot;,&quot;Range Rover&quot;,&quot;Range Rover Evoque&quot;,&quot;Range Rover Sport&quot;,&quot;Range Rover Velar&quot;],&quot;Jeep&quot;:[&quot;Avenger&quot;,&quot;Compass&quot;,&quot;Grand Cherokee&quot;,&quot;Renegade&quot;,&quot;Wrangler&quot;],&quot;Mini&quot;:[&quot;Clubman&quot;,&quot;Cooper&quot;,&quot;Cooper S&quot;,&quot;Cooper SE&quot;,&quot;Countryman&quot;,&quot;JCW&quot;],&quot;Alfa Romeo&quot;:[&quot;Giulia&quot;,&quot;Junior&quot;,&quot;Stelvio&quot;,&quot;Tonale&quot;],&quot;DS&quot;:[&quot;DS3 Crossback&quot;,&quot;DS4&quot;,&quot;DS7&quot;,&quot;DS9&quot;],&quot;Dacia&quot;:[&quot;Duster&quot;,&quot;Jogger&quot;,&quot;Sandero&quot;,&quot;Spring&quot;],&quot;MG&quot;:[&quot;HS&quot;,&quot;MG4&quot;,&quot;Marvel R&quot;,&quot;ZS&quot;,&quot;ZS EV&quot;],&quot;BYD&quot;:[&quot;Atto 3&quot;,&quot;Dolphin&quot;,&quot;Seal&quot;,&quot;Tang&quot;],&quot;Polestar&quot;:[&quot;2&quot;,&quot;3&quot;,&quot;4&quot;],&quot;Suzuki&quot;:[&quot;Ignis&quot;,&quot;Jimny&quot;,&quot;S-Cross&quot;,&quot;Swift&quot;,&quot;Vitara&quot;],&quot;Mitsubishi&quot;:[&quot;ASX&quot;,&quot;Eclipse Cross&quot;,&quot;Outlander&quot;,&quot;Space Star&quot;]};
+
+function rc(){
+  L.forEach(function(c){var p=calc(c,SET);c.ep=p.ep;c.vp=p.vp;c.mg=p.mg;c.mp=p.mp;c.sc=p.sc});
+  G.forEach(function(c){var p=calc(c,SET);c.ep=p.ep;c.vp=p.vp;c.mg=p.mg;c.mp=p.mp;c.sc=p.sc});
+}
+rc();
+
+function getAl(){return L.filter(function(f){return f.st>=60&amp;&amp;f.s==='ok'}).sort(function(a,b){return b.st-a.st})}
+
+// === ICONS ===
+var ICO={
+  scan:'<svg viewBox=&quot;0 0 24 24&quot; fill=&quot;none&quot; stroke=&quot;currentColor&quot; stroke-width=&quot;2&quot; stroke-linecap=&quot;round&quot;><path d=&quot;M4 7V4h3M20 7V4h-3M4 17v3h3M20 17v3h-3&quot;/><line x1=&quot;5&quot; y1=&quot;12&quot; x2=&quot;19&quot; y2=&quot;12&quot;/></svg>',
+  lager:'<svg viewBox=&quot;0 0 24 24&quot; fill=&quot;none&quot; stroke=&quot;currentColor&quot; stroke-width=&quot;2&quot; stroke-linecap=&quot;round&quot;><rect x=&quot;2&quot; y=&quot;7&quot; width=&quot;20&quot; height=&quot;14&quot; rx=&quot;2&quot;/><path d=&quot;M2 11h20&quot;/></svg>',
+  bell:'<svg viewBox=&quot;0 0 24 24&quot; fill=&quot;none&quot; stroke=&quot;currentColor&quot; stroke-width=&quot;2&quot; stroke-linecap=&quot;round&quot;><path d=&quot;M18 8A6 6 0 006 8c0 7-3 9-3 9h18s-3-2-3-9&quot;/><path d=&quot;M13.73 21a2 2 0 01-3.46 0&quot;/></svg>',
+  gear:'<svg viewBox=&quot;0 0 24 24&quot; fill=&quot;none&quot; stroke=&quot;currentColor&quot; stroke-width=&quot;2&quot; stroke-linecap=&quot;round&quot;><circle cx=&quot;12&quot; cy=&quot;12&quot; r=&quot;3&quot;/><path d=&quot;M12 1v2M12 21v2M4.22 4.22l1.42 1.42M18.36 18.36l1.42 1.42M1 12h2M21 12h2M4.22 19.78l1.42-1.42M18.36 5.64l1.42-1.42&quot;/></svg>',
+  chart:'<svg viewBox=&quot;0 0 24 24&quot; fill=&quot;none&quot; stroke=&quot;currentColor&quot; stroke-width=&quot;2&quot; stroke-linecap=&quot;round&quot;><rect x=&quot;3&quot; y=&quot;12&quot; width=&quot;4&quot; height=&quot;9&quot;/><rect x=&quot;10&quot; y=&quot;7&quot; width=&quot;4&quot; height=&quot;14&quot;/><rect x=&quot;17&quot; y=&quot;3&quot; width=&quot;4&quot; height=&quot;18&quot;/></svg>'
+};
+
+// === HELPERS ===
+function tilH(lb,val,vc,sf,sub,ic){
+  return '<div class=&quot;tile&quot;><div style=&quot;flex:1&quot;><div style=&quot;font-family:DM Mono,monospace;font-size:9px;color:rgba(240,244,248,.35);letter-spacing:.12em;text-transform:uppercase;margin-bottom:3px&quot;>'+lb+'</div><div style=&quot;display:flex;align-items:baseline&quot;><span style=&quot;font-family:Syne,sans-serif;font-size:20px;font-weight:800;color:'+(vc||'#F0F4F8')+';line-height:1.1&quot;>'+val+'</span>'+(sf?'<span style=&quot;font-family:DM Mono,monospace;font-size:11px;font-weight:500;margin-left:5px;color:'+(vc||'#00C066')+'&quot;>'+sf+'</span>':'')+'</div>'+(sub?'<div style=&quot;font-family:DM Mono,monospace;font-size:9px;color:rgba(240,244,248,.35);margin-top:2px&quot;>'+sub+'</div>':'')+'</div><div style=&quot;width:38px;height:38px;border-radius:10px;background:rgba(0,232,122,.12);border:1px solid rgba(0,232,122,.3);display:flex;align-items:center;justify-content:center;font-size:16px&quot;>'+ic+'</div></div>';
+}
+
+function cardH(c,mode){
+  var st=stCol(c.st), sc=scCol(c.sc);
+  var bdc=mode==='lager'&amp;&amp;c.st>=60?st[2]:'rgba(255,255,255,.07)';
+  var h='<div class=&quot;card&quot; style=&quot;border-color:'+bdc+'&quot; onclick=&quot;openD(\''+c.id+'\',\''+mode+'\')&quot;>';
+  h+='<div style=&quot;display:flex;justify-content:space-between;align-items:flex-start;margin-bottom:8px&quot;><div>';
+  h+='<div style=&quot;font-family:Syne,sans-serif;font-size:14px;font-weight:700;color:#F0F4F8&quot;>'+c.mk+' '+c.md+'</div>';
+  h+='<div style=&quot;font-family:DM Mono,monospace;font-size:9px;color:rgba(240,244,248,.35)&quot;>'+c.jr+' &amp;middot; '+fK(c.km)+' km &amp;middot; '+c.gt+(c.i4?' &amp;middot; 4x4':'')+'</div>';
+  h+='</div><div style=&quot;width:36px;height:36px;border-radius:10px;border:1px solid rgba(0,232,122,.3);background:rgba(0,232,122,.12);display:flex;align-items:center;justify-content:center;font-family:Syne,sans-serif;font-size:13px;font-weight:800;color:'+sc[0]+'&quot;>'+c.sc.toFixed(1)+'</div></div>';
+  h+='<div style=&quot;display:flex;gap:4px;flex-wrap:wrap;margin-bottom:6px&quot;>';
+  var epLabel = (mode==='lager' &amp;&amp; c.einst > 0) ? 'Einst.' : 'EP';
+  var epVal = (mode==='lager' &amp;&amp; c.einst > 0) ? c.einst : c.ep;
+  var realMarge = c.vp - epVal;
+  var margeCol = realMarge >= 0 ? '#00E87A' : '#FF4D4D';
+  [[epLabel,fmt(epVal),'#F0F4F8'],['VP',fmt(c.vp),'#F0F4F8'],['Marge',fmt(realMarge),margeCol]].forEach(function(r){
+    h+='<div style=&quot;background:rgba(255,255,255,.04);border:1px solid rgba(255,255,255,.07);border-radius:6px;padding:3px 8px&quot;><div style=&quot;font-family:DM Mono,monospace;font-size:7px;color:rgba(240,244,248,.35);text-transform:uppercase&quot;>'+r[0]+'</div><div style=&quot;font-family:DM Mono,monospace;font-size:10px;color:'+r[2]+';font-weight:500&quot;>'+r[1]+'</div></div>';
+  });
+  h+='</div><span style=&quot;display:inline-block;padding:2px 8px;border-radius:100px;font-family:DM Mono,monospace;font-size:9px;font-weight:500;background:'+st[1]+';color:'+st[0]+'&quot;>'+(mode==='lager'?c.st+' Standtage':'~ '+c.st+' Tage progn.')+'</span></div>';
+  return h;
+}
+
+function gauge(score){
+  var sc=scCol(score);
+  var a=-180+(score/10)*180,r=a*Math.PI/180;
+  var nx=60+38*Math.cos(r),ny=65+38*Math.sin(r);
+  return '<svg viewBox=&quot;0 0 120 72&quot; width=&quot;120&quot; height=&quot;66&quot;><path d=&quot;M 10 65 A 50 50 0 0 1 110 65&quot; fill=&quot;none&quot; stroke=&quot;#243044&quot; stroke-width=&quot;8&quot; stroke-linecap=&quot;round&quot;/><path d=&quot;M 10 65 A 50 50 0 0 1 30 22&quot; fill=&quot;none&quot; stroke=&quot;#FF4D4D&quot; stroke-width=&quot;8&quot; stroke-linecap=&quot;round&quot;/><path d=&quot;M 30 22 A 50 50 0 0 1 60 13&quot; fill=&quot;none&quot; stroke=&quot;#FFB547&quot; stroke-width=&quot;8&quot; stroke-linecap=&quot;round&quot;/><path d=&quot;M 60 13 A 50 50 0 0 1 90 22&quot; fill=&quot;none&quot; stroke=&quot;#00E87A&quot; stroke-width=&quot;8&quot; stroke-linecap=&quot;round&quot;/><path d=&quot;M 90 22 A 50 50 0 0 1 110 65&quot; fill=&quot;none&quot; stroke=&quot;#00C066&quot; stroke-width=&quot;8&quot; stroke-linecap=&quot;round&quot;/><line x1=&quot;60&quot; y1=&quot;65&quot; x2=&quot;'+nx+'&quot; y2=&quot;'+ny+'&quot; stroke=&quot;#F0F4F8&quot; stroke-width=&quot;2.5&quot; stroke-linecap=&quot;round&quot;/><circle cx=&quot;60&quot; cy=&quot;65&quot; r=&quot;3.5&quot; fill=&quot;#F0F4F8&quot;/><text x=&quot;60&quot; y=&quot;56&quot; text-anchor=&quot;middle&quot; font-size=&quot;11&quot; font-weight=&quot;800&quot; fill=&quot;'+sc[0]+'&quot; font-family=&quot;Syne,sans-serif&quot;>'+score.toFixed(1)+'</text></svg>';
+}
+
+// Auto-format DD.MM.YYYY
+function fmtDate(el){
+  var v=el.value.replace(/[^\d]/g,'');
+  if(v.length>2)v=v.slice(0,2)+'.'+v.slice(2);
+  if(v.length>5)v=v.slice(0,5)+'.'+v.slice(5);
+  if(v.length>10)v=v.slice(0,10);
+  el.value=v;
+  return v;
+}
+// Parse DD.MM.YYYY to Date
+function parseCHDate(s){
+  if(!s)return new Date(2020,0,1);
+  var p=s.split('.');
+  if(p.length===3&amp;&amp;p[2].length===4)return new Date(parseInt(p[2]),parseInt(p[1])-1,parseInt(p[0]));
+  // Fallback ISO
+  if(s.indexOf('-')>=0)return new Date(s);
+  return new Date(2020,0,1);
+}
+
+function filtL(list,q){
+  if(!q)return list;
+  var ql=q.toLowerCase();
+  return list.filter(function(c){return (c.mk+' '+c.md).toLowerCase().indexOf(ql)>=0});
+}
+
+function pJr(ivs){
+  if(!ivs)return 2021;
+  var p=ivs.split('.');
+  if(p.length>=2){var y=parseInt(p[p.length-1]);if(y>0)return y<100?y+2000:y;}
+  return 2021;
+}
+
+// === RENDER ===
+function render(){
+  try {
+    rc();
+    var h='<div class=&quot;scr&quot;>';
+    if(vw==='det'&amp;&amp;sel) h+=renderDetail();
+    else if(vw==='pri'&amp;&amp;sel) h+=renderPrice();
+    else if(vw==='scn') h+=renderScanConfirm();
+    else if(vw==='man') h+=renderManual();
+    else if(vw==='vk') h+=renderVerkauf();
+    else if(tab==='scan') h+=renderScan();
+    else if(tab==='lager') h+=renderLager();
+    else if(tab==='alerts') h+=renderAlerts();
+    else if(tab==='reporting') h+=renderReporting();
+    else h+=renderSettings();
+    h+='</div>';
+
+    var alC=getAl().length;
+    h+='<div class=&quot;tbar&quot;>';
+    var tabs=[['scan',ICO.scan,'Scan'],['lager',ICO.lager,'Lager'],['alerts',ICO.bell,'Alerts'],['reporting',ICO.chart,'Auswertung'],['settings',ICO.gear,'Settings']];
+    for(var i=0;i<tabs.length;i++){
+      var t=tabs[i];
+      h+='<div class=&quot;tb'+(tab===t[0]?' a':'')+'&quot; onclick=&quot;switchTab(\''+t[0]+'\')&quot;>';
+      h+=t[1];
+      if(t[0]==='alerts'&amp;&amp;alC>0) h+='<div class=&quot;bdg&quot;>'+alC+'</div>';
+      h+='<span>'+t[2]+'</span></div>';
+    }
+    h+='</div>';
+    // Dropdown overlay
+    h+=renderDropdown();
+    document.getElementById('app').innerHTML=h;
+  } catch(e) {
+    document.getElementById('app').innerHTML='<div style=&quot;padding:30px;color:#FF4D4D;font-size:11px&quot;><b>Error:</b><br>'+e.message+'<br><pre style=&quot;font-size:9px;color:#aaa;margin-top:10px;white-space:pre-wrap&quot;>'+e.stack+'</pre></div>';
+  }
+}
+
+// === DETAIL ===
+function renderDetail(){
+  var c=sel;
+  var isL=(c._mode==='lager');
+  var st=stCol(c.st), sc=scCol(c.sc);
+  var epRef=(isL &amp;&amp; c.einst>0)?c.einst:c.ep;
+  var gw=c.vp-epRef;
+  var gwp=c.vp>0?Math.round((gw/c.vp)*1000)/10:0;
+
+  var h='<div class=&quot;top&quot;>';
+  h+='<div style=&quot;font-size:12px;color:#00E87A;cursor:pointer;margin-bottom:6px&quot; onclick=&quot;goBack()&quot;>\u2190 Zur\u00FCck</div>';
+  h+='<div class=&quot;ey&quot;>'+(isL?'Lagerbestand':'Scan-Ergebnis')+'</div>';
+  h+='<div class=&quot;tt&quot;>'+c.mk+' '+c.md+'</div>';
+  h+='<div style=&quot;font-size:10px;color:rgba(240,244,248,.35);margin-top:2px&quot;>'+c.jr+' \u00B7 '+fK(c.km)+' km \u00B7 '+c.gt;
+  if(c.i4) h+=' \u00B7 4x4';
+  if(c.ivs) h+=' \u00B7 IVS: '+c.ivs;
+  h+='</div></div><div class=&quot;sb&quot;>';
+
+  h+=tilH('Empfohlener Einkaufspreis',fmt(c.ep),null,null,null,'\uD83D\uDCB0');
+
+  // Einstandspreis for lager
+  if(isL){
+    h+='<div style=&quot;background:#1A2332;border:1px solid rgba(255,181,71,.3);border-radius:14px;padding:12px 14px;margin-bottom:8px&quot;>';
+    h+='<div style=&quot;font-family:DM Mono,monospace;font-size:9px;color:#FFB547;letter-spacing:.12em;text-transform:uppercase;margin-bottom:4px&quot;>Effektiver Einstandspreis</div>';
+    h+='<div style=&quot;display:flex;align-items:center;gap:8px&quot;>';
+    h+='<input id=&quot;einstI&quot; style=&quot;background:rgba(0,0,0,.3);border:1px solid rgba(255,181,71,.3);border-radius:8px;padding:6px 10px;font-family:Syne,sans-serif;font-size:18px;font-weight:800;color:#FFB547;width:150px;outline:none&quot; value=&quot;'+(c.einst||'')+'&quot; placeholder=&quot;Eingeben...&quot; oninput=&quot;updateEinst(this.value)&quot;>';
+    h+='<div style=&quot;background:#FFB547;border-radius:8px;padding:6px 14px;color:#0A0E14;font-family:Space Grotesk,sans-serif;font-size:12px;font-weight:600;cursor:pointer&quot; onclick=&quot;saveEinst()&quot;>Speichern</div>';
+    h+='</div>';
+    if(c.einst>0) h+='<div style=&quot;font-family:DM Mono,monospace;font-size:9px;color:rgba(240,244,248,.35);margin-top:4px&quot;>Gespeichert: '+fmt(c.einst)+'</div>';
+    h+='</div>';
+  }
+
+  h+=tilH('Empfohlener Verkaufspreis',fmt(c.vp),null,null,null,'\uD83C\uDFF7');
+
+  // Gewinnspanne with IDs for live update
+  h+='<div class=&quot;tile&quot;><div style=&quot;flex:1&quot;>';
+  h+='<div style=&quot;font-family:DM Mono,monospace;font-size:9px;color:rgba(240,244,248,.35);letter-spacing:.12em;text-transform:uppercase;margin-bottom:3px&quot;>Gewinnspanne</div>';
+  h+='<div style=&quot;display:flex;align-items:baseline&quot;>';
+  h+='<span id=&quot;gwV&quot; style=&quot;font-family:Syne,sans-serif;font-size:20px;font-weight:800;color:'+(gw>=0?'#00E87A':'#FF4D4D')+';line-height:1.1&quot;>'+fmt(gw)+'</span>';
+  h+='<span id=&quot;gwP&quot; style=&quot;font-family:DM Mono,monospace;font-size:11px;font-weight:500;margin-left:5px;color:'+(gw>=0?'#00C066':'#FF4D4D')+'&quot;>'+(gw>=0?'+':'')+gwp+'%</span>';
+  h+='</div>';
+  h+='<div id=&quot;gwS&quot; style=&quot;font-family:DM Mono,monospace;font-size:9px;color:rgba(240,244,248,.35);margin-top:2px&quot;>'+(isL&amp;&amp;c.einst>0?'Basierend auf Einstandspreis':'Basierend auf Empf. EP')+'</div>';
+  h+='</div><div style=&quot;width:38px;height:38px;border-radius:10px;background:rgba(0,232,122,.12);border:1px solid rgba(0,232,122,.3);display:flex;align-items:center;justify-content:center;font-size:16px&quot;>\uD83D\uDCC8</div></div>';
+
+  h+=tilH(isL?'Effektive Standtage':'Standzeit Prognose', c.st+'', st[0], ' Tage', isL?'Eingang: '+(c.ein||'-'):'Prognose', '\u23F3');
+
+  // Score
+  h+='<div class=&quot;card&quot; style=&quot;border-color:'+st[2]+';padding:16px;cursor:default&quot;><div style=&quot;display:flex;justify-content:space-between;align-items:flex-start&quot;><div>';
+  h+='<div style=&quot;font-family:DM Mono,monospace;font-size:9px;color:rgba(240,244,248,.35);text-transform:uppercase;margin-bottom:3px&quot;>Kauf Score</div>';
+  h+='<div><span style=&quot;font-family:Syne,sans-serif;font-size:32px;font-weight:800;color:'+sc[0]+';line-height:1&quot;>'+c.sc.toFixed(1)+'</span>';
+  h+='<span style=&quot;font-family:DM Mono,monospace;font-size:12px;color:rgba(240,244,248,.35)&quot;> /10</span></div>';
+  h+='<div style=&quot;font-family:DM Mono,monospace;font-size:11px;font-weight:500;color:'+sc[0]+';margin-top:3px&quot;>'+sc[1]+'</div>';
+  h+='</div>'+gauge(c.sc)+'</div></div>';
+
+  // Fahrzeugdaten toggle
+  h+='<div style=&quot;display:flex;justify-content:space-between;align-items:center;margin-top:8px;cursor:pointer&quot; onclick=&quot;togDet=!togDet;render()&quot;>';
+  h+='<div style=&quot;font-family:DM Mono,monospace;font-size:9px;color:rgba(240,244,248,.35);letter-spacing:.12em;text-transform:uppercase&quot;>Fahrzeugdaten</div>';
+  h+='<span style=&quot;font-size:12px;color:rgba(240,244,248,.35)&quot;>'+(togDet?'\u25B2':'\u25BC')+'</span></div>';
+  if(togDet){
+    var dSec=function(title,rows){
+      var h2='<div style=&quot;font-family:DM Mono,monospace;font-size:8px;color:#00C066;letter-spacing:1px;text-transform:uppercase;margin-top:8px;margin-bottom:3px;padding-left:2px&quot;>'+title+'</div>';
+      h2+='<div class=&quot;card&quot; style=&quot;padding:0;overflow:hidden;cursor:default&quot;>';
+      for(var i=0;i<rows.length;i++){h2+='<div style=&quot;display:flex;justify-content:space-between;padding:6px 12px;border-bottom:'+(i<rows.length-1?'1px solid rgba(255,255,255,.07)':'none')+'&quot;><span style=&quot;font-size:10px;color:rgba(240,244,248,.5)&quot;>'+rows[i][0]+'</span><span style=&quot;font-size:11px;font-weight:500;color:#F0F4F8;text-align:right&quot;>'+rows[i][1]+'</span></div>';}
+      h2+='</div>';return h2;
+    };
+    h+=dSec('Fahrzeug',[['Wagen-Nr.',c.chassisnummer||'-'],['Marke',c.mk],['Modell',c.md],['1. Inverkehrsetzung',c.ivs||'-'],['Kilometerstand',fK(c.km)+' km'],['Quelle',c.source==='manual'?'Manuell erfasst':'Eurotax']]);
+    h+=dSec('Technik',[['Getriebe',c.gt||'-'],['Treibstoff',(c.tr||'-').replace(/_/g,' ')],['Aufbauart',(c.ka||'-').replace(/_/g,' ')],['Antrieb',c.antrieb?c.antrieb.replace('antrieb','').replace('allrad','Allrad (4x4)').replace('heck','Heckantrieb').replace('front','Frontantrieb'):(c.i4?'Allrad (4x4)':'Frontantrieb')],['Direktimport',c.di?'Ja':'Nein'],['Hubraum',c.hubraum?c.hubraum+' cm\u00B3':'-'],['Zylinder',c.zylinder||'-'],['G\u00E4nge',c.gaenge||'-']]);
+    h+=dSec('Pl\u00E4tze / Masse',[['T\u00FCren',c.tueren||'-'],['Sitze',c.sitze||'-'],['L\u00E4nge',c.laenge?c.laenge+' mm':'-'],['Breite',c.breite?c.breite+' mm':'-'],['H\u00F6he',c.hoehe?c.hoehe+' mm':'-']]);
+    h+=dSec('Gewicht',[['Leergewicht',c.leergewicht?c.leergewicht+' kg':'-'],['Gesamtgewicht',c.gesamtgewicht?c.gesamtgewicht+' kg':'-'],['Nutzlast',c.nutzlast?c.nutzlast+' kg':'-'],['Anh\u00E4ngelast gebr.',c.anhaengelast?c.anhaengelast+' kg':'-']]);
+    h+=dSec('Farben',[['Aussen',c.farbe||c.farbeAussen||'-'],['Innen',c.farbeInnen||'-']]);
+    h+=dSec('Ausstattung / Bewertung',[['Linie',c.ak||'Basis'],['Eurotax EP',fmt(c.eEP)],['Eurotax VP',fmt(c.eVP)],['Aufbereitungskosten',fmt(c.aufbK||0)]]);
+  }
+
+  // Buttons
+  h+='<div style=&quot;display:flex;gap:8px;margin-top:12px&quot;>';
+  if(isL){
+    h+='<div class=&quot;bp&quot; style=&quot;flex:1;margin-bottom:0&quot; onclick=&quot;openPrice(\''+c.id+'\')&quot;>Preis anpassen</div>';
+  } else {
+    h+='<div class=&quot;bp&quot; style=&quot;flex:1;margin-bottom:0&quot; onclick=&quot;insLager(\''+c.id+'\')&quot;>+ Ins Lager</div>';
+  }
+  h+='<div class=&quot;bo&quot;>'+(isL?'Offerte / Vertrag':'Ankaufvertrag')+'</div>';
+  h+='</div>';
+
+  if(isL){
+    h+='<div style=&quot;display:flex;gap:8px;margin-top:8px&quot;>';
+    h+='<div style=&quot;flex:1;background:rgba(0,232,122,.12);border:1px solid rgba(0,232,122,.3);border-radius:10px;padding:10px;text-align:center;color:#00E87A;font-size:12px;font-weight:600;cursor:pointer&quot; onclick=&quot;verkaufen(\''+c.id+'\')&quot;>Verkaufen</div>';
+    h+='<div style=&quot;flex:1;background:rgba(255,181,71,.12);border:1px solid rgba(255,181,71,.3);border-radius:10px;padding:10px;text-align:center;color:#FFB547;font-size:12px;font-weight:600;cursor:pointer&quot; onclick=&quot;probefahrt(\''+c.id+'\')&quot;>Probefahrt</div>';
+    h+='</div>';
+  }
+
+  h+='</div>';
+  return h;
+}
+
+// === PRICE ===
+function renderPrice(){
+  var c=sel;
+  var st=stCol(c.st);
+  var red=gRed(c.vp), nvp=c.vp-red;
+  if(newVP===null) newVP=nvp;
+  var epRef=(c.einst>0)?c.einst:c.ep;
+  var gA=c.vp-epRef, gN=newVP-epRef;
+
+  var h='<div class=&quot;top&quot;>';
+  h+='<div style=&quot;font-size:12px;color:#00E87A;cursor:pointer;margin-bottom:6px&quot; onclick=&quot;goBack()&quot;>\u2190 Zur\u00FCck</div>';
+  h+='<div class=&quot;ey&quot;>Preisanpassung</div><div class=&quot;tt&quot;>'+c.mk+' '+c.md+'</div></div><div class=&quot;sb&quot;>';
+  h+=tilH('Standtage',c.st+'',st[0],' Tage',c.st>90?'Dringend':'Bald f\u00E4llig','\u23F3');
+  h+='<div class=&quot;tile&quot; style=&quot;cursor:default&quot;><div style=&quot;flex:1&quot;><div style=&quot;font-family:DM Mono,monospace;font-size:9px;color:rgba(240,244,248,.35);text-transform:uppercase;margin-bottom:3px&quot;>Aktueller VP</div><div style=&quot;font-family:Syne,sans-serif;font-size:20px;font-weight:800;color:#F0F4F8&quot;>'+fmt(c.vp)+'</div></div></div>';
+  h+='<div style=&quot;display:flex;align-items:center;margin:4px 0&quot;><div style=&quot;flex:1;height:1px;background:rgba(255,255,255,.07)&quot;></div><span style=&quot;color:#00E87A;font-size:16px;padding:0 8px&quot;>\u2193</span><div style=&quot;flex:1;height:1px;background:rgba(255,255,255,.07)&quot;></div></div>';
+  h+='<div style=&quot;background:rgba(0,232,122,.12);border:1px solid rgba(0,232,122,.3);border-radius:14px;padding:14px;text-align:center;margin-bottom:8px&quot;>';
+  h+='<div style=&quot;font-family:DM Mono,monospace;font-size:8px;color:#00E87A;letter-spacing:.12em;text-transform:uppercase;margin-bottom:3px&quot;>Neuer Verkaufspreis</div>';
+  h+='<div style=&quot;display:flex;align-items:center;justify-content:center;gap:6px&quot;><span style=&quot;font-family:Syne,sans-serif;font-size:18px;font-weight:800;color:#00E87A&quot;>CHF</span>';
+  h+='<input id=&quot;nvpI&quot; type=&quot;number&quot; value=&quot;'+newVP+'&quot; oninput=&quot;updateNVP()&quot; style=&quot;background:rgba(0,0,0,.3);border:1px solid rgba(0,232,122,.3);border-radius:8px;padding:8px 16px;font-family:Syne,sans-serif;font-size:20px;font-weight:800;color:#00E87A;width:180px;text-align:center;outline:none&quot;></div>';
+  h+='<div style=&quot;font-family:DM Mono,monospace;font-size:10px;color:rgba(240,244,248,.6);margin-top:2px&quot;>Vorschlag: '+fmt(nvp)+' (- '+fmt(red)+' Preisband)</div></div>';
+
+  h+='<div id=&quot;prGew&quot; style=&quot;display:flex;gap:8px;margin-bottom:8px&quot;>';
+  h+=gewinnBoxes(gA,gN);
+  h+='</div>';
+
+  h+='<div style=&quot;display:flex;gap:8px;margin-top:12px&quot;>';
+  h+='<div class=&quot;bp&quot; style=&quot;flex:1;margin-bottom:0&quot; onclick=&quot;applyPrice(\''+c.id+'\')&quot;>Preis \u00FCbernehmen</div>';
+  h+='<div class=&quot;bo&quot; onclick=&quot;goBack()&quot;>Abbrechen</div></div></div>';
+  return h;
+}
+
+function gewinnBoxes(gA,gN){
+  var h='<div style=&quot;flex:1;background:#1A2332;border:1px solid rgba(255,255,255,.07);border-radius:10px;padding:10px;text-align:center&quot;><div style=&quot;font-family:DM Mono,monospace;font-size:7px;color:rgba(240,244,248,.35);text-transform:uppercase;margin-bottom:2px&quot;>Gewinn aktuell</div><div style=&quot;font-family:Syne,sans-serif;font-size:14px;font-weight:800;color:#00E87A&quot;>'+fmt(gA)+'</div></div>';
+  h+='<div style=&quot;flex:1;background:#1A2332;border:1px solid rgba(255,255,255,.07);border-radius:10px;padding:10px;text-align:center&quot;><div style=&quot;font-family:DM Mono,monospace;font-size:7px;color:rgba(240,244,248,.35);text-transform:uppercase;margin-bottom:2px&quot;>Gewinn neu</div><div style=&quot;font-family:Syne,sans-serif;font-size:14px;font-weight:800;color:'+(gN>=0?'#FFB547':'#FF4D4D')+'&quot;>'+fmt(gN)+'</div>';
+  if(gA-gN>0) h+='<div style=&quot;font-family:DM Mono,monospace;font-size:9px;color:#FF4D4D;margin-top:2px&quot;>- '+fmt(gA-gN)+'</div>';
+  h+='</div>';
+  return h;
+}
+
+// === SCAN CONFIRM ===
+function renderScanConfirm(){
+  var ok=sIVS.length>=4&amp;&amp;parseInt(sKM)>0;
+  var h='<div class=&quot;top&quot;><div style=&quot;font-size:12px;color:#00E87A;cursor:pointer;margin-bottom:6px&quot; onclick=&quot;goBack()&quot;>\u2190 Abbrechen</div><div class=&quot;ey&quot;>Fahrzeug erfassen</div><div class=&quot;tt&quot;>WBA8E1C50JA123456</div></div><div class=&quot;sb&quot;>';
+  h+='<div class=&quot;sl&quot;>Pflichtangaben</div><div style=&quot;font-size:11px;color:rgba(240,244,248,.35);margin-bottom:8px&quot;>F\u00FCr die OccasionIQ-Bewertung erforderlich</div>';
+  h+='<div class=&quot;card&quot; style=&quot;padding:0;overflow:hidden;cursor:default&quot;>';
+  h+='<div style=&quot;display:flex;justify-content:space-between;align-items:center;padding:8px 12px;border-bottom:1px solid rgba(255,255,255,.07)&quot;><span style=&quot;font-size:11px;color:rgba(240,244,248,.6)&quot;>1. Inverkehrsetzung</span><input id=&quot;fIVS&quot; class=&quot;inf&quot; value=&quot;'+sIVS+'&quot; placeholder=&quot;z.B. 03.2024&quot; oninput=&quot;sIVS=this.value;updBtn()&quot;></div>';
+  h+='<div style=&quot;display:flex;justify-content:space-between;align-items:center;padding:8px 12px&quot;><span style=&quot;font-size:11px;color:rgba(240,244,248,.6)&quot;>Kilometerstand</span><input id=&quot;fKM&quot; class=&quot;inf&quot; value=&quot;'+sKM+'&quot; placeholder=&quot;z.B. 48200&quot; oninput=&quot;sKM=this.value;updBtn()&quot;></div></div>';
+  h+='<div id=&quot;btnET&quot;></div>';
+
+  if(sSt>=2&amp;&amp;sApi){
+    var jr=pJr(sIVS);
+    var co={mk:sApi.mk,md:sApi.md,i4:sApi.i4,ak_key:sApi.ak_key,eEP:sApi.eEP,eVP:sApi.eVP,aufbK:parseInt(sKo)||0,di:sDI};
+    var pr=calc(co,SET);
+
+    h+='<div class=&quot;sl&quot;>Fahrzeugdaten (Eurotax)</div><div class=&quot;card&quot; style=&quot;padding:0;overflow:hidden;cursor:default&quot;>';
+    var rows=[['Marke / Modell',sApi.mk+' '+sApi.md],['Getriebe',sApi.gt],['Allrad',sApi.i4?'Ja':'Nein'],['Ausstattung',sApi.ak],['Treibstoff',sApi.tr],['Aufbauart',sApi.ka],['1. Inverkehrsetzung',sIVS],['Kilometerstand',fK(parseInt(sKM))+' km'],['Eurotax Einkauf',fmt(sApi.eEP)],['Eurotax Verkauf',fmt(sApi.eVP)]];
+    for(var i=0;i<rows.length;i++){
+      h+='<div style=&quot;display:flex;justify-content:space-between;padding:8px 12px;border-bottom:'+(i<rows.length-1?'1px solid rgba(255,255,255,.07)':'none')+'&quot;><span style=&quot;font-size:11px;color:rgba(240,244,248,.6)&quot;>'+rows[i][0]+'</span><span style=&quot;font-size:12px;font-weight:500;color:#F0F4F8&quot;>'+rows[i][1]+'</span></div>';
+    }
+    h+='</div>';
+
+    h+='<div class=&quot;sl&quot;>Weitere Angaben (optional)</div><div class=&quot;card&quot; style=&quot;padding:0;overflow:hidden;cursor:default&quot;>';
+    h+='<div style=&quot;display:flex;justify-content:space-between;align-items:center;padding:8px 12px;border-bottom:1px solid rgba(255,255,255,.07)&quot;><span style=&quot;font-size:11px;color:rgba(240,244,248,.6)&quot;>Aufbereitungskosten (CHF)</span><input class=&quot;inf&quot; value=&quot;'+sKo+'&quot; oninput=&quot;sKo=this.value;updPrev()&quot;></div>';
+    h+='<div style=&quot;display:flex;justify-content:space-between;align-items:center;padding:12px;cursor:pointer&quot; onclick=&quot;sDI=!sDI;updPrev();updDIT()&quot;><div style=&quot;flex:1&quot;><div style=&quot;font-size:13px;font-weight:500;color:#F0F4F8&quot;>Direktimport</div></div><div id=&quot;diT&quot; style=&quot;width:42px;height:24px;border-radius:12px;background:'+(sDI?'#00E87A':'#243044')+';border:1px solid '+(sDI?'#00E87A':'rgba(255,255,255,.07)')+';position:relative&quot;><div style=&quot;width:18px;height:18px;border-radius:9px;background:'+(sDI?'#0A0E14':'rgba(240,244,248,.35)')+';position:absolute;top:2px;left:'+(sDI?'20':'2')+'px&quot;></div></div></div></div>';
+
+    h+='<div class=&quot;sl&quot;>Preisvorschau</div><div id=&quot;pvBox&quot; class=&quot;card&quot; style=&quot;padding:0;overflow:hidden;cursor:default&quot;>';
+    h+=prevRows(pr);
+    h+='</div>';
+    h+='<div class=&quot;bp&quot; style=&quot;margin-top:8px&quot; onclick=&quot;saveScan()&quot;>Bewertung speichern</div>';
+  }
+  h+='</div>';
+  return h;
+}
+
+function prevRows(pr){
+  var k=parseInt(sKo)||0;
+  var h='';
+  var rows=[['Einkaufspreis (Basis)',fmt(pr.ep),'#F0F4F8']];
+  if(k>0){rows.push(['Aufbereitungskosten','- '+fmt(k),'#FF4D4D']);rows.push(['Empfohlener EP',fmt(pr.epE),'#F0F4F8']);}
+  rows.push(['Empf. Verkaufspreis',fmt(pr.vp),'#F0F4F8']);
+  rows.push(['Bruttogewinn',fmt(pr.mg),pr.mg>0?'#00E87A':'#FF4D4D']);
+  rows.push(['Marge',pr.mp.toFixed(1)+'%',pr.mp>0?'#00E87A':'#FF4D4D']);
+  for(var i=0;i<rows.length;i++){
+    h+='<div style=&quot;display:flex;justify-content:space-between;padding:8px 12px;border-bottom:'+(i<rows.length-1?'1px solid rgba(255,255,255,.07)':'none')+'&quot;><span style=&quot;font-size:11px;color:rgba(240,244,248,.6)&quot;>'+rows[i][0]+'</span><span style=&quot;font-size:12px;font-weight:500;color:'+rows[i][2]+'&quot;>'+rows[i][1]+'</span></div>';
+  }
+  return h;
+}
+
+// === SCAN TAB ===
+function renderScan(){
+  var s={n:L.length,tm:L.reduce(function(a,c){return a+c.mg},0),as:L.length?Math.round(L.reduce(function(a,c){return a+c.st},0)/L.length):0,al:getAl().length};
+  s.am=s.n?Math.round(s.tm/s.n):0;
+  var fl=filtL(G,srcS);
+  var h='<div class=&quot;top&quot;><div class=&quot;ey&quot;>OccasionIQ</div><div class=&quot;tt&quot;>Der intelligente Ankaufsentscheid.</div></div><div class=&quot;sb&quot;>';
+  h+='<div style=&quot;background:#111720;border:1px solid rgba(255,255,255,.07);border-radius:16px;padding:20px;text-align:center;margin-bottom:16px&quot;>';
+  h+='<div style=&quot;width:56px;height:56px;border-radius:14px;background:rgba(0,232,122,.12);border:1px solid rgba(0,232,122,.3);display:flex;align-items:center;justify-content:center;margin:0 auto 14px;font-family:Syne,sans-serif;font-size:20px;font-weight:800;color:#00E87A&quot;>IQ</div>';
+  h+='<div style=&quot;font-family:Syne,sans-serif;font-size:15px;font-weight:700;color:#F0F4F8;margin-bottom:6px&quot;>Fahrzeug erfassen</div>';
+  h+='<div style=&quot;font-size:11px;color:rgba(240,244,248,.6);line-height:16px;margin-bottom:14px&quot;>Scanne die Chassisnummer und erhalte die OccasionIQ-Bewertung.</div>';
+  h+='<div class=&quot;bp&quot; onclick=&quot;demoScan()&quot;>Scan starten</div>';
+  h+='<div style=&quot;display:flex;align-items:center;gap:8px;margin:6px 0&quot;><div style=&quot;flex:1;height:1px;background:rgba(255,255,255,.07)&quot;></div><span style=&quot;font-size:9px;color:rgba(240,244,248,.35)&quot;>oder</span><div style=&quot;flex:1;height:1px;background:rgba(255,255,255,.07)&quot;></div></div>';
+  h+='<div style=&quot;width:100%;background:transparent;border:1px solid rgba(255,255,255,.12);border-radius:10px;padding:10px;text-align:center;color:rgba(240,244,248,.6);font-size:12px;cursor:pointer&quot; onclick=&quot;openManual()&quot;>Manuell erfassen</div></div>';
+  h+='<div class=&quot;sl&quot;>\u00DCbersicht</div><div style=&quot;display:flex;flex-wrap:wrap;gap:6px;margin-bottom:14px&quot;>';
+  h+='<div style=&quot;background:#1A2332;border:1px solid rgba(255,255,255,.07);border-radius:10px;padding:10px;width:calc(50% - 3px)&quot;><div style=&quot;font-family:DM Mono,monospace;font-size:8px;color:rgba(240,244,248,.35);text-transform:uppercase;margin-bottom:3px&quot;>Fahrzeuge</div><div style=&quot;font-family:Syne,sans-serif;font-size:18px;font-weight:800;color:#00E87A&quot;>'+s.n+'</div></div>';
+  h+='<div style=&quot;background:#1A2332;border:1px solid rgba(255,255,255,.07);border-radius:10px;padding:10px;width:calc(50% - 3px)&quot;><div style=&quot;font-family:DM Mono,monospace;font-size:8px;color:rgba(240,244,248,.35);text-transform:uppercase;margin-bottom:3px&quot;>\u00D8 Standtage</div><div style=&quot;font-family:Syne,sans-serif;font-size:18px;font-weight:800;color:#F0F4F8&quot;>'+s.as+' T.</div></div>';
+  h+='<div style=&quot;background:#1A2332;border:1px solid rgba(255,255,255,.07);border-radius:10px;padding:10px;width:100%&quot;><div style=&quot;font-family:DM Mono,monospace;font-size:8px;color:rgba(240,244,248,.35);text-transform:uppercase;margin-bottom:3px&quot;>Bruttomarge Total</div><div style=&quot;font-family:Syne,sans-serif;font-size:18px;font-weight:800;color:#00E87A&quot;>'+fmt(s.tm)+'</div></div>';
+  h+='<div style=&quot;background:#1A2332;border:1px solid rgba(255,255,255,.07);border-radius:10px;padding:10px;width:calc(50% - 3px)&quot;><div style=&quot;font-family:DM Mono,monospace;font-size:8px;color:rgba(240,244,248,.35);text-transform:uppercase;margin-bottom:3px&quot;>Alerts</div><div style=&quot;font-family:Syne,sans-serif;font-size:18px;font-weight:800;color:#FF4D4D&quot;>'+s.al+'</div></div>';
+  h+='<div style=&quot;background:#1A2332;border:1px solid rgba(255,255,255,.07);border-radius:10px;padding:10px;width:calc(50% - 3px)&quot;><div style=&quot;font-family:DM Mono,monospace;font-size:8px;color:rgba(240,244,248,.35);text-transform:uppercase;margin-bottom:3px&quot;>\u00D8 Marge/Fzg.</div><div style=&quot;font-family:Syne,sans-serif;font-size:18px;font-weight:800;color:#F0F4F8&quot;>'+fmt(s.am)+'</div></div></div>';
+  h+='<div class=&quot;sl&quot;>Zuletzt gescannt</div>';
+  h+='<input id=&quot;srcScanInput&quot; class=&quot;sf&quot; placeholder=&quot;Suche nach Marke, Modell...&quot; value=&quot;'+srcS+'&quot; oninput=&quot;srcS=this.value;clearTimeout(window._srcST);window._srcST=setTimeout(function(){var el=document.getElementById(\'srcScanInput\');var pos=el?el.selectionStart:0;render();var el2=document.getElementById(\'srcScanInput\');if(el2){el2.focus();el2.setSelectionRange(pos,pos)}},300)&quot;>';
+  if(!fl.length) h+='<div style=&quot;text-align:center;padding:30px;color:rgba(240,244,248,.35)&quot;><div style=&quot;font-size:28px;margin-bottom:8px&quot;>\uD83D\uDCF7</div><div style=&quot;font-family:Syne,sans-serif;font-size:13px;font-weight:700;color:rgba(240,244,248,.6);margin-bottom:4px&quot;>'+(srcS?'Keine Treffer':'Noch keine Fahrzeuge')+'</div></div>';
+  else for(var i=0;i<fl.length;i++) h+=cardH(fl[i],'scan');
+  h+='</div>';
+  return h;
+}
+
+// === LAGER TAB ===
+function renderLager(){
+  var tm=L.reduce(function(a,c){return a+c.mg},0);
+  var fl=filtL(L,srcL);
+  var h='<div class=&quot;top&quot;><div class=&quot;ey&quot;>'+L.length+' Fahrzeuge</div><div style=&quot;display:flex;justify-content:space-between;align-items:center&quot;><div class=&quot;tt&quot;>Lagerbestand</div><span style=&quot;background:rgba(0,232,122,.12);border-radius:100px;padding:3px 10px;font-family:DM Mono,monospace;font-size:10px;color:#00E87A;font-weight:500&quot;>'+fmt(tm)+'</span></div></div><div class=&quot;sb&quot;>';
+  h+='<input id=&quot;srcLagerInput&quot; class=&quot;sf&quot; placeholder=&quot;Suche nach Marke, Modell...&quot; value=&quot;'+srcL+'&quot; oninput=&quot;srcL=this.value;clearTimeout(window._srcLT);window._srcLT=setTimeout(function(){var el=document.getElementById(\'srcLagerInput\');var pos=el?el.selectionStart:0;render();var el2=document.getElementById(\'srcLagerInput\');if(el2){el2.focus();el2.setSelectionRange(pos,pos)}},300)&quot;>';
+  for(var i=0;i<fl.length;i++) h+=cardH(fl[i],'lager');
+  h+='</div>';
+  return h;
+}
+
+// === ALERTS TAB ===
+function renderAlerts(){
+  var al=getAl();
+  var h='<div class=&quot;top&quot;><div class=&quot;ey&quot;>'+al.length+' offene Alerts</div><div class=&quot;tt&quot;>Pricing Alerts</div></div><div class=&quot;sb&quot;>';
+  if(!al.length) h+='<div style=&quot;text-align:center;padding:40px;color:rgba(240,244,248,.35)&quot;><div style=&quot;font-size:32px;margin-bottom:8px&quot;>\u2713</div><div style=&quot;font-family:Syne,sans-serif;font-size:14px;font-weight:700;color:#F0F4F8;margin-bottom:4px&quot;>Keine Alerts</div></div>';
+  var dr=al.filter(function(a){return a.st>90}),bd=al.filter(function(a){return a.st>=60&amp;&amp;a.st<=90});
+  if(dr.length){h+='<div class=&quot;sl&quot;>Dringend</div>';for(var i=0;i<dr.length;i++) h+=alertCard(dr[i],true);}
+  if(bd.length){h+='<div class=&quot;sl&quot;>Bald f\u00E4llig</div>';for(var i=0;i<bd.length;i++) h+=alertCard(bd[i],false);}
+  h+='</div>';
+  return h;
+}
+
+function alertCard(a,urg){
+  var col=urg?['#FF4D4D','rgba(255,77,77,.12)','rgba(255,77,77,.3)']:['#FFB547','rgba(255,181,71,.12)','rgba(255,181,71,.3)'];
+  var red=gRed(a.vp), nvp=a.vp-red;
+  var h='<div class=&quot;card&quot; style=&quot;border-color:'+col[2]+'&quot; onclick=&quot;openPrice(\''+a.id+'\')&quot;>';
+  h+='<div style=&quot;display:flex;gap:10px&quot;><div style=&quot;width:7px;height:7px;border-radius:4px;margin-top:5px;background:'+col[0]+';flex-shrink:0&quot;></div><div style=&quot;flex:1&quot;>';
+  h+='<span style=&quot;display:inline-block;padding:2px 8px;border-radius:100px;font-family:DM Mono,monospace;font-size:8px;font-weight:500;background:'+col[1]+';color:'+col[0]+';margin-bottom:4px&quot;>'+a.st+' Standtage</span>';
+  h+='<div style=&quot;font-family:Syne,sans-serif;font-size:13px;font-weight:700;color:#F0F4F8;margin-bottom:4px&quot;>'+a.mk+' '+a.md+'</div>';
+  h+='<div style=&quot;font-family:DM Mono,monospace;font-size:10px;color:rgba(240,244,248,.6);line-height:15px;margin-bottom:6px&quot;>Reduktion: '+fmt(red)+'<br>'+fmt(a.vp)+' \u2192 <span style=&quot;color:#F0F4F8;font-weight:500&quot;>'+fmt(nvp)+'</span></div>';
+  h+='<div style=&quot;font-family:DM Mono,monospace;font-size:10px;color:#00E87A;font-weight:500&quot;>'+(a.st>=90?'Preis anpassen':'Markt pr\u00FCfen')+' \u2192</div>';
+  h+='</div></div></div>';
+  return h;
+}
+
+// === SETTINGS TAB ===
+function renderSettings(){
+  var h='<div class=&quot;top&quot;><div class=&quot;ey&quot;>Konfiguration</div><div class=&quot;tt&quot;>Grundeinstellungen</div></div><div class=&quot;sb&quot;>';
+  h+='<div class=&quot;sl&quot;>H\u00E4ndlertyp</div><div class=&quot;card&quot; style=&quot;padding:0;overflow:hidden;cursor:default&quot;>';
+  var types=[['markenvertretung','Markenvertretung','Offizielle Vertretung'],['freier_haendler','Freier H\u00E4ndler','Unabh\u00E4ngig'],['einzelperson','Einzelperson','Privat']];
+  for(var i=0;i<types.length;i++){
+    var t=types[i],act=SET.typ===t[0];
+    h+='<div style=&quot;display:flex;align-items:center;padding:12px;gap:10px;border-bottom:'+(i<2?'1px solid rgba(255,255,255,.07)':'none')+';background:'+(act?'rgba(0,232,122,.06)':'transparent')+';cursor:pointer&quot; onclick=&quot;SET.typ=\''+t[0]+'\';render()&quot;>';
+    h+='<div style=&quot;flex:1&quot;><div style=&quot;font-size:13px;font-weight:500;color:#F0F4F8&quot;>'+t[1]+'</div><div style=&quot;font-size:10px;color:rgba(240,244,248,.35);margin-top:1px&quot;>'+t[2]+'</div></div>';
+    h+='<div style=&quot;width:18px;height:18px;border-radius:9px;border:2px solid '+(act?'#00E87A':'rgba(240,244,248,.35)')+';display:flex;align-items:center;justify-content:center&quot;>'+(act?'<div style=&quot;width:9px;height:9px;border-radius:5px;background:#00E87A&quot;></div>':'')+'</div></div>';
+  }
+  h+='</div>';
+  if(SET.typ==='markenvertretung'){
+    h+='<div class=&quot;sl&quot;>Vertretene Marken</div><div class=&quot;mc&quot;>';
+    for(var i=0;i<SET.marken.length;i++) h+='<div class=&quot;mch&quot; onclick=&quot;SET.marken.splice('+i+',1);render()&quot;>'+SET.marken[i]+' \u2715</div>';
+    h+='</div><div class=&quot;bg&quot; style=&quot;margin-bottom:8px&quot; onclick=&quot;showMP=!showMP;render()&quot;>+ Marke hinzuf\u00FCgen</div>';
+    if(showMP){
+      var allM=[&quot;Alfa Romeo&quot;,&quot;Audi&quot;,&quot;BMW&quot;,&quot;BYD&quot;,&quot;Cupra&quot;,&quot;Dacia&quot;,&quot;Fiat&quot;,&quot;Ford&quot;,&quot;Honda&quot;,&quot;Hyundai&quot;,&quot;Jeep&quot;,&quot;Kia&quot;,&quot;Land Rover&quot;,&quot;Mazda&quot;,&quot;Mercedes&quot;,&quot;MG&quot;,&quot;Mini&quot;,&quot;Nissan&quot;,&quot;Opel&quot;,&quot;Peugeot&quot;,&quot;Porsche&quot;,&quot;Renault&quot;,&quot;Seat&quot;,&quot;Skoda&quot;,&quot;Subaru&quot;,&quot;Suzuki&quot;,&quot;Tesla&quot;,&quot;Toyota&quot;,&quot;Volvo&quot;,&quot;VW&quot;];
+      h+='<div class=&quot;card&quot; style=&quot;padding:0;overflow:hidden;cursor:default;max-height:200px;overflow-y:auto&quot;>';
+      for(var i=0;i<allM.length;i++){var m=allM[i],se=SET.marken.includes(m);h+='<div style=&quot;display:flex;align-items:center;padding:10px 12px;gap:10px;border-bottom:1px solid rgba(255,255,255,.07);cursor:pointer;background:'+(se?'rgba(0,232,122,.06)':'transparent')+'&quot; onclick=&quot;toggleM(\''+m+'\')&quot;><div style=&quot;flex:1;font-size:13px;color:'+(se?'#F0F4F8':'rgba(240,244,248,.6)')+'&quot;>'+m+'</div><div style=&quot;width:20px;height:20px;border-radius:5px;border:2px solid '+(se?'#00E87A':'rgba(240,244,248,.35)')+';background:'+(se?'#00E87A':'transparent')+';display:flex;align-items:center;justify-content:center&quot;><span style=&quot;color:#fff;font-size:12px;font-weight:700&quot;>'+(se?'\u2713':'')+'</span></div></div>';}
+      h+='</div>';
+    }
+  }
+  h+='<div class=&quot;sl&quot;>Lagerbestand</div><div style=&quot;display:flex;gap:6px&quot;>';
+  var szs=[['klein','Klein','bis 29 Fzg.'],['mittel','Mittel','30\u201399 Fzg.'],['gross','Gross','ab 100 Fzg.']];
+  for(var i=0;i<szs.length;i++){var g=szs[i],act=SET.gr===g[0];h+='<div style=&quot;flex:1;background:'+(act?'rgba(0,232,122,.08)':'#1A2332')+';border:1px solid '+(act?'#00E87A':'rgba(255,255,255,.07)')+';border-radius:10px;padding:10px;text-align:center;cursor:pointer&quot; onclick=&quot;SET.gr=\''+g[0]+'\';render()&quot;><div style=&quot;font-size:12px;font-weight:500;color:'+(act?'#F0F4F8':'rgba(240,244,248,.6)')+'&quot;>'+g[1]+'</div><div style=&quot;font-family:DM Mono,monospace;font-size:8px;color:'+(act?'#00C066':'rgba(240,244,248,.35)')+'&quot;>'+g[2]+'</div></div>';}
+  h+='</div><div class=&quot;sl&quot;>Showroom</div><div class=&quot;card&quot; style=&quot;padding:0;overflow:hidden;cursor:default&quot;><div style=&quot;display:flex;justify-content:space-between;align-items:center;padding:12px;cursor:pointer&quot; onclick=&quot;SET.sh=!SET.sh;render()&quot;><div style=&quot;font-size:13px;font-weight:500;color:#F0F4F8&quot;>Showroom vorhanden</div><div style=&quot;width:42px;height:24px;border-radius:12px;background:'+(SET.sh?'#00E87A':'#243044')+';border:1px solid '+(SET.sh?'#00E87A':'rgba(255,255,255,.07)')+';position:relative&quot;><div style=&quot;width:18px;height:18px;border-radius:9px;background:'+(SET.sh?'#0A0E14':'rgba(240,244,248,.35)')+';position:absolute;top:2px;left:'+(SET.sh?'20':'2')+'px&quot;></div></div></div></div>';
+  h+='<div class=&quot;sl&quot;>Garantieleistung</div><div style=&quot;display:flex;gap:6px;flex-wrap:wrap&quot;>';
+  var gars=[0,3,6,9,12,24];for(var i=0;i<gars.length;i++){var m=gars[i],act=SET.gar===m;h+='<div style=&quot;background:'+(act?'rgba(0,232,122,.08)':'#1A2332')+';border:1px solid '+(act?'#00E87A':'rgba(255,255,255,.07)')+';border-radius:8px;padding:7px 12px;font-family:DM Mono,monospace;font-size:10px;color:'+(act?'#00E87A':'rgba(240,244,248,.6)')+';cursor:pointer&quot; onclick=&quot;SET.gar='+m+';render()&quot;>'+(m===0?'Keine':m+' Mt.')+'</div>';}
+  h+='</div><div class=&quot;sl&quot;>Aufbereitungsqualit\u00E4t</div><div style=&quot;display:flex;gap:6px&quot;>';
+  var aufs=[[1,'Stufe 1','Minimal'],[2,'Stufe 2','Standard'],[3,'Stufe 3','Top']];for(var i=0;i<aufs.length;i++){var a=aufs[i],act=SET.aufb===a[0];h+='<div style=&quot;flex:1;background:'+(act?'rgba(0,232,122,.08)':'#1A2332')+';border:1px solid '+(act?'#00E87A':'rgba(255,255,255,.07)')+';border-radius:10px;padding:10px;text-align:center;cursor:pointer&quot; onclick=&quot;SET.aufb='+a[0]+';render()&quot;><div style=&quot;font-size:12px;font-weight:500;color:'+(act?'#F0F4F8':'rgba(240,244,248,.6)')+'&quot;>'+a[1]+'</div><div style=&quot;font-family:DM Mono,monospace;font-size:8px;color:'+(act?'#00C066':'rgba(240,244,248,.35)')+'&quot;>'+a[2]+'</div></div>';}
+  h+='</div><div class=&quot;sl&quot;>Garagennummern (U-Kennzeichen)</div><div class=&quot;mc&quot;>';
+  for(var i=0;i<SET.uK.length;i++) h+='<div class=&quot;mch&quot; onclick=&quot;SET.uK.splice('+i+',1);render()&quot;>'+SET.uK[i]+' \u2715</div>';
+  h+='</div><div class=&quot;card&quot; style=&quot;padding:0;overflow:hidden;cursor:default&quot;><div style=&quot;display:flex;align-items:center;padding:8px 12px;gap:8px&quot;><input id=&quot;fUK&quot; class=&quot;inf&quot; style=&quot;flex:1;width:auto;text-align:left&quot; placeholder=&quot;z.B. U 12348&quot; onkeydown=&quot;if(event.key===\'Enter\')addUK()&quot;><div style=&quot;background:#00E87A;border-radius:8px;padding:6px 12px;color:#0A0E14;font-size:11px;font-weight:600;cursor:pointer&quot; onclick=&quot;addUK()&quot;>+</div></div></div>';
+  h+='<div class=&quot;bp&quot; style=&quot;margin-top:16px&quot;>Einstellungen speichern</div></div>';
+  return h;
+}
+
+// === ACTIONS ===
+function switchTab(t){tab=t;vw=null;sel=null;render()}
+function goBack(){vw=null;sel=null;newVP=null;sSt=0;sApi=null;sIVS='';sKM='';sKo='0';sDI=false;togDet=false;render()}
+function openD(id,mode){
+  var list=mode==='lager'?L:G;
+  var c=list.find(function(f){return f.id===id});
+  if(c){sel=Object.assign({},c);sel._mode=mode;vw='det';render();}
+}
+function openPrice(id){
+  var c=L.find(function(f){return f.id===id});
+  if(c){sel=Object.assign({},c);newVP=null;vw='pri';render();}
+}
+function applyPrice(id){
+  var i=L.findIndex(function(f){return f.id===id});
+  if(i>=0){var nv=parseInt(newVP)||L[i].vp;L[i].vp=nv;L[i].mg=nv-L[i].ep;L[i].mp=nv>0?Math.round((L[i].mg/nv)*1000)/10:0;L[i].st=0;}
+  newVP=null;goBack();
+}
+function demoScan(){sSt=0;sApi=null;sIVS='';sKM='';sKo='0';sDI=false;vw='scn';render();setTimeout(updBtn,50);}
+function loadET(){sIVS=document.getElementById('fIVS').value;sKM=document.getElementById('fKM').value;sApi=Object.assign({},MOCK);sSt=2;render();}
+function saveScan(){
+  if(!sApi)return;
+  var jr=pJr(sIVS);
+  var co={mk:sApi.mk,md:sApi.md,i4:sApi.i4,ak_key:sApi.ak_key,eEP:sApi.eEP,eVP:sApi.eVP,aufbK:parseInt(sKo)||0,di:sDI};
+  var pr=calc(co,SET);
+  var c={id:'S_'+Date.now(),mk:sApi.mk,md:sApi.md,jr:jr,km:parseInt(sKM)||0,gt:sApi.gt,i4:sApi.i4,ak:sApi.ak,ak_key:sApi.ak_key,tr:sApi.tr,ka:sApi.ka,eEP:sApi.eEP,eVP:sApi.eVP,ep:pr.ep,vp:pr.vp,mg:pr.mg,mp:pr.mp,sc:pr.sc,st:sApi.progSt,ivs:sIVS,s:'ok',aufbK:parseInt(sKo)||0,di:sDI,einst:0,imLager:false};
+  G.unshift(c);
+  sel=Object.assign({},c);sel._mode='scan';vw='det';render();
+}
+function insLager(id){var c=G.find(function(f){return f.id===id});if(!c)return;L.unshift(Object.assign({},c,{id:'L_'+Date.now(),st:0,ein:new Date().toLocaleDateString('de-CH'),imLager:true}));G=G.map(function(f){return f.id===id?Object.assign({},f,{imLager:true}):f});tab='lager';vw=null;sel=null;render();}
+var vkId=null,vkVP='',vkGar='0',vkAufb='0';
+function verkaufen(id){
+  var f=L.find(function(x){return x.id===id});if(!f)return;
+  vkId=id;vkVP=''+(f.vp||0);vkGar='0';vkAufb='0';vw='vk';render();
+}
+function confirmVerkauf(){
+  var f=L.find(function(x){return x.id===vkId});if(!f)return;
+  var effVP=parseInt(vkVP)||f.vp;var gar=parseInt(vkGar)||0;var aufb=parseInt(vkAufb)||0;
+  V.unshift(Object.assign({},f,{verkaufsDatum:new Date().toISOString(),s:'vk',effVP:effVP,garKosten:gar,aufbExtra:aufb}));
+  L=L.filter(function(x){return x.id!==vkId});vkId=null;goBack();
+}
+function probefahrt(id){var i=L.findIndex(function(f){return f.id===id});if(i>=0)L[i].s=L[i].s==='pbf'?'ok':'pbf';goBack();}
+function toggleM(m){if(SET.marken.includes(m))SET.marken=SET.marken.filter(function(x){return x!==m});else SET.marken.push(m);SET.marken.sort();render();}
+function addUK(){var el=document.getElementById('fUK');if(!el||!el.value.trim())return;SET.uK.push(el.value.trim());render();}
+
+function openManual(){mChassis='';mMarke='';mModell='';mModellBez='';mIVS='';mKM='';mGetriebe='Automat';mTreibstoff='benzin';mKarosserie='limousine';mFarbe='';mDI=false;mAufbK='0';mEP='';mVP='';mAntrieb='frontantrieb';ddField=null;vw='man';render();}
+
+// VIN auto-detect marke
+function autoMarke(){
+  if(mChassis.length>=3){
+    var wmi={'WBA':'BMW','WBS':'BMW','WDD':'Mercedes','WDB':'Mercedes','WAU':'Audi','WVW':'VW','WP0':'Porsche','TMB':'Skoda','5YJ':'Tesla','WMW':'Mini','SAL':'Land Rover','VF3':'Peugeot','VF7':'Citro\u00EBn','ZFA':'Fiat','W0L':'Opel','WF0':'Ford','YV1':'Volvo','JTD':'Toyota','KMH':'Hyundai','KNA':'Kia'};
+    var m=wmi[mChassis.substring(0,3)];
+    if(m&amp;&amp;!mMarke)mMarke=m;
+  }
+}
+
+// Simulate VIN barcode scan
+function simVinScan(){
+  var vins=['WBA8E1C50JA742856','WVWZZZ3CZWE198432','WDD2050001A284517','5YJSA1E27PF384291'];
+  var vin=vins[Math.floor(Math.random()*vins.length)];
+  mChassis=vin;autoMarke();render();
+}
+
+// Dropdown button
+function ddBtn(label,val,ph,field){
+  return '<div style=&quot;padding:8px 12px;border-bottom:1px solid rgba(255,255,255,.07);cursor:pointer&quot; onclick=&quot;openDD(\''+field+'\')&quot;><div style=&quot;font-size:10px;color:rgba(240,244,248,.35);margin-bottom:3px&quot;>'+label+'</div><div style=&quot;font-family:Space Grotesk,sans-serif;font-size:13px;color:'+(val?'#F0F4F8':'rgba(240,244,248,.35)')+'&quot;>'+(val||ph)+'</div></div>';
+}
+
+// Open dropdown
+function openDD(field){
+  ddField=field;ddSearch='';
+  if(field==='marke')ddOptions=SIM_MARKEN;
+  else if(field==='modell')ddOptions=getModelsForMarke(mMarke);
+  else if(field==='farbe')ddOptions=SIM_FARBEN;
+  render();
+}
+function getModelsForMarke(mk){
+  var m=SIM_MODELS[mk];return m?m.slice():[];
+}
+function selectDD(val){
+  if(ddField==='marke'){mMarke=val;mModell='';}
+  else if(ddField==='modell')mModell=val;
+  else if(ddField==='farbe')mFarbe=val;
+  ddField=null;render();
+}
+
+// Dropdown overlay
+function renderDropdown(){
+  if(!ddField)return '';
+  var title=ddField==='marke'?'Marke':ddField==='modell'?'Modell':'Farbe';
+  var filtered=ddOptions.filter(function(o){return !ddSearch||o.toLowerCase().indexOf(ddSearch.toLowerCase())>=0});
+  var h='<div style=&quot;position:fixed;inset:0;background:rgba(0,0,0,.7);z-index:200;display:flex;flex-direction:column;justify-content:flex-end&quot;>';
+  h+='<div style=&quot;background:#0A0E14;border-radius:16px 16px 0 0;max-height:70%;display:flex;flex-direction:column;overflow:hidden&quot;>';
+  h+='<div style=&quot;display:flex;justify-content:space-between;align-items:center;padding:14px 16px;border-bottom:1px solid rgba(255,255,255,.07)&quot;><span style=&quot;font-family:Syne,sans-serif;font-size:16px;font-weight:700;color:#F0F4F8&quot;>'+title+'</span><span style=&quot;font-size:16px;color:rgba(240,244,248,.35);cursor:pointer&quot; onclick=&quot;ddField=null;render()&quot;>\u2715</span></div>';
+  h+='<div style=&quot;padding:8px 16px&quot;><input id=&quot;ddSearchInput&quot; style=&quot;width:100%;background:#111720;border:1px solid rgba(255,255,255,.12);border-radius:8px;padding:8px 12px;font-family:Space Grotesk,sans-serif;font-size:13px;color:#F0F4F8;outline:none&quot; placeholder=&quot;Suchen...&quot; value=&quot;'+ddSearch+'&quot; oninput=&quot;ddSearch=this.value;renderDDList()&quot;></div>';
+  h+='<div id=&quot;ddList&quot; style=&quot;overflow-y:auto;flex:1;padding:0 16px 16px&quot;>';
+  h+=buildDDItems(filtered);
+  h+='</div>';
+  if(ddSearch.trim().length>0&amp;&amp;filtered.length===0){
+    h+='<div style=&quot;padding:12px 16px;border-top:1px solid rgba(255,255,255,.07)&quot;><div style=&quot;background:rgba(0,232,122,.12);border:1px solid rgba(0,232,122,.3);border-radius:8px;padding:10px;text-align:center;color:#00E87A;font-size:13px;cursor:pointer&quot; onclick=&quot;selectDD(ddSearch.trim())&quot;>\\&quot;'+ddSearch.trim()+'\\&quot; verwenden</div></div>';
+  }
+  h+='</div></div>';
+  return h;
+}
+function buildDDItems(filtered){
+  var h='';
+  for(var i=0;i<filtered.length;i++){
+    var isA=(ddField==='marke'&amp;&amp;filtered[i]===mMarke)||(ddField==='modell'&amp;&amp;filtered[i]===mModell)||(ddField==='farbe'&amp;&amp;filtered[i]===mFarbe);
+    h+='<div style=&quot;padding:10px 0;border-bottom:1px solid rgba(255,255,255,.05);display:flex;justify-content:space-between;cursor:pointer;color:'+(isA?'#00E87A':'#F0F4F8')+';font-size:13px;font-family:Space Grotesk,sans-serif&quot; onclick=&quot;selectDD(\''+filtered[i].replace(/'/g,&quot;\\'&quot;)+'\')&quot;>'+(filtered[i])+(isA?' <span style=&quot;color:#00E87A;font-weight:700&quot;>\u2713</span>':'')+'</div>';
+  }
+  return h;
+}
+function renderDDList(){
+  var filtered=ddOptions.filter(function(o){return !ddSearch||o.toLowerCase().indexOf(ddSearch.toLowerCase())>=0});
+  var el=document.getElementById('ddList');
+  if(el)el.innerHTML=buildDDItems(filtered);
+}
+
+function saveManual(){
+  var ep=parseInt(mEP)||0,vp=parseInt(mVP)||0,km=parseInt(mKM)||0,aufbK=parseInt(mAufbK)||0;
+  var jr=2021;var pts=mIVS.split('.');if(pts.length>=2){var y=parseInt(pts[pts.length-1]);if(y>0)jr=y<100?y+2000:y;}
+  var mg=vp-ep;var mp=vp>0?Math.round((mg/vp)*1000)/10:0;var sc=mp>=15?8.2:mp>=10?6.5:mp>=5?4.8:3;
+  var mdFull=mModellBez.trim()?mModell.trim()+' '+mModellBez.trim():mModell.trim();
+  var c={id:'M_'+Date.now(),mk:mMarke.trim(),md:mdFull,mdReihe:mModell.trim(),mdBez:mModellBez.trim(),jr:jr,km:km,gt:mGetriebe,i4:mAntrieb==='allrad',antrieb:mAntrieb,ak_key:'basis',ak:'Basis',tr:mTreibstoff,ka:mKarosserie,eEP:ep,eVP:vp,ep:ep,vp:vp,mg:mg,mp:mp,sc:sc,st:30,ivs:mIVS,s:'ok',aufbK:aufbK,di:mDI,einst:0,imLager:false,farbe:mFarbe.trim(),chassisnummer:mChassis.trim(),source:'manual'};
+  G.unshift(c);sel=Object.assign({},c);sel._mode='scan';vw='det';render();
+}
+
+// === VERKAUF SCREEN ===
+function renderVerkauf(){
+  var f=L.find(function(x){return x.id===vkId});
+  if(!f) return '<div class=&quot;top&quot;><div class=&quot;tt&quot;>Fehler</div></div><div class=&quot;sb&quot;><div class=&quot;bp&quot; onclick=&quot;goBack()&quot;>Zur\u00FCck</div></div>';
+  var ep=f.einst||f.ep||0;
+  var h='<div class=&quot;top&quot;><div style=&quot;font-size:12px;color:#00E87A;cursor:pointer;margin-bottom:6px&quot; onclick=&quot;goBack()&quot;>\u2190 Abbrechen</div>';
+  h+='<div class=&quot;ey&quot;>Fahrzeug verkaufen</div><div class=&quot;tt&quot;>'+f.mk+' '+f.md+'</div></div><div class=&quot;sb&quot;>';
+  h+='<div class=&quot;sl&quot;>Verkaufsdetails</div>';
+  h+='<div class=&quot;card&quot; style=&quot;padding:0;overflow:hidden;cursor:default&quot;>';
+  h+='<div style=&quot;padding:8px 12px;border-bottom:1px solid rgba(255,255,255,.07)&quot;><div style=&quot;font-size:10px;color:rgba(240,244,248,.35);margin-bottom:3px&quot;>Effektiver Verkaufspreis (CHF) *</div><input id=&quot;iVkVP&quot; style=&quot;background:#111720;border:1px solid rgba(255,255,255,.12);border-radius:6px;padding:6px 10px;font-family:Space Grotesk,sans-serif;font-size:13px;color:#F0F4F8;width:100%;outline:none&quot; value=&quot;'+vkVP+'&quot; placeholder=&quot;'+(f.vp||0)+'&quot; oninput=&quot;vkVP=this.value;updVkPreview()&quot;></div>';
+  h+='<div style=&quot;padding:8px 12px;border-bottom:1px solid rgba(255,255,255,.07)&quot;><div style=&quot;font-size:10px;color:rgba(240,244,248,.35);margin-bottom:3px&quot;>Garantiekosten (CHF)</div><input id=&quot;iVkGar&quot; style=&quot;background:#111720;border:1px solid rgba(255,255,255,.12);border-radius:6px;padding:6px 10px;font-family:Space Grotesk,sans-serif;font-size:13px;color:#F0F4F8;width:100%;outline:none&quot; value=&quot;'+vkGar+'&quot; placeholder=&quot;0&quot; oninput=&quot;vkGar=this.value;updVkPreview()&quot;></div>';
+  h+='<div style=&quot;padding:8px 12px&quot;><div style=&quot;font-size:10px;color:rgba(240,244,248,.35);margin-bottom:3px&quot;>Zus\u00E4tzliche Aufbereitung (CHF)</div><input id=&quot;iVkAufb&quot; style=&quot;background:#111720;border:1px solid rgba(255,255,255,.12);border-radius:6px;padding:6px 10px;font-family:Space Grotesk,sans-serif;font-size:13px;color:#F0F4F8;width:100%;outline:none&quot; value=&quot;'+vkAufb+'&quot; placeholder=&quot;0&quot; oninput=&quot;vkAufb=this.value;updVkPreview()&quot;></div>';
+  h+='</div>';
+  h+='<div class=&quot;sl&quot;>Abrechnung</div>';
+  h+='<div id=&quot;vkPreview&quot;></div>';
+  h+='<div style=&quot;display:flex;gap:8px;margin-top:16px&quot;>';
+  h+='<div class=&quot;bo&quot; onclick=&quot;goBack()&quot;>Abbrechen</div>';
+  h+='<div style=&quot;flex:1;background:#00E87A;border-radius:10px;padding:12px;text-align:center;color:#0A0E14;font-size:13px;font-weight:600;cursor:pointer&quot; onclick=&quot;confirmVerkauf()&quot;>Verkaufen</div>';
+  h+='</div></div>';
+  // Trigger preview after render
+  setTimeout(updVkPreview,10);
+  return h;
+}
+function updVkPreview(){
+  var f=L.find(function(x){return x.id===vkId});if(!f)return;
+  var effVP=parseInt(vkVP)||0;var gar=parseInt(vkGar)||0;var aufb=parseInt(vkAufb)||0;
+  var ep=f.einst||f.ep||0;var netto=effVP-ep-gar-aufb;
+  var h='<div style=&quot;background:#1A2332;border:1px solid rgba(0,232,122,.3);border-radius:14px;padding:12px;overflow:hidden&quot;>';
+  [['Effektiver VP',fmt(effVP),'#F0F4F8'],['- Einstand',fmt(ep),'#F0F4F8'],['- Garantie',fmt(gar),'#FF4D4D'],['- Aufbereitung',fmt(aufb),'#FF4D4D']].forEach(function(r){
+    h+='<div style=&quot;display:flex;justify-content:space-between;padding:4px 0&quot;><span style=&quot;font-size:11px;color:rgba(240,244,248,.5)&quot;>'+r[0]+'</span><span style=&quot;font-family:DM Mono,monospace;font-size:12px;color:'+r[2]+'&quot;>'+r[1]+'</span></div>';
+  });
+  h+='<div style=&quot;border-top:1px solid rgba(255,255,255,.12);margin-top:6px;padding-top:6px;display:flex;justify-content:space-between&quot;><span style=&quot;font-size:12px;font-weight:700;color:#F0F4F8&quot;>Nettogewinn</span><span style=&quot;font-family:Syne,sans-serif;font-size:18px;font-weight:800;color:'+(netto>=0?'#00E87A':'#FF4D4D')+'&quot;>'+fmt(netto)+'</span></div></div>';
+  var el=document.getElementById('vkPreview');if(el)el.innerHTML=h;
+}
+
+// === MANUAL ENTRY SCREEN ===
+function renderManual(){
+  var ep=parseInt(mEP)||0,vp=parseInt(mVP)||0,km=parseInt(mKM)||0;
+  var ok=mChassis.length>=5&amp;&amp;mMarke.trim().length>=2&amp;&amp;mModell.trim().length>=1&amp;&amp;mIVS.length>=4&amp;&amp;km>0&amp;&amp;mFarbe.trim().length>=2&amp;&amp;ep>0&amp;&amp;vp>0;
+  var mg=vp-ep;var mp=vp>0?Math.round((mg/vp)*1000)/10:0;
+
+  var h='<div class=&quot;top&quot;><div style=&quot;font-size:12px;color:#00E87A;cursor:pointer;margin-bottom:6px&quot; onclick=&quot;goBack()&quot;>\u2190 Abbrechen</div><div class=&quot;ey&quot;>Manuelle Erfassung</div><div class=&quot;tt&quot;>Fahrzeug eingeben</div></div><div class=&quot;sb&quot;>';
+
+  // Fahrzeug-Identifikation
+  h+='<div class=&quot;sl&quot;>Fahrzeug-Identifikation</div>';
+  h+='<div class=&quot;card&quot; style=&quot;padding:0;overflow:hidden;cursor:default&quot;>';
+  h+='<div style=&quot;padding:8px 12px;border-bottom:1px solid rgba(255,255,255,.07)&quot;><div style=&quot;font-size:10px;color:rgba(240,244,248,.35);margin-bottom:3px&quot;>Chassisnummer *</div><div style=&quot;display:flex;gap:6px&quot;><input style=&quot;flex:1;background:#111720;border:1px solid rgba(255,255,255,.12);border-radius:6px;padding:6px 10px;font-family:Space Grotesk,sans-serif;font-size:13px;color:#F0F4F8;outline:none;text-transform:uppercase&quot; value=&quot;'+mChassis+'&quot; placeholder=&quot;z.B. WBA8E1C50JA&quot; oninput=&quot;mChassis=this.value.toUpperCase().replace(/[^A-Z0-9]/g,String());autoMarke()&quot;><div style=&quot;background:#00E87A;border-radius:6px;padding:6px 12px;color:#0A0E14;font-family:DM Mono,monospace;font-size:10px;font-weight:600;cursor:pointer;white-space:nowrap;display:flex;align-items:center&quot; onclick=&quot;simVinScan()&quot;>\uD83D\uDCF7 Scan</div></div></div>';
+  h+=ddBtn('Marke *',mMarke,'z.B. BMW','marke');
+  h+=ddBtn('Modell *',mModell,'z.B. C-Klasse','modell');
+  h+=mInp('Modellbezeichnung','mModellBez',mModellBez,'z.B. C 200 d 4Matic');
+  h+=ddBtn('Farbe *',mFarbe,'z.B. Schwarz Metallic','farbe');
+  h+='</div>';
+
+  // Zustand
+  h+='<div class=&quot;sl&quot;>Zustand</div>';
+  h+='<div class=&quot;card&quot; style=&quot;padding:0;overflow:hidden;cursor:default&quot;>';
+  h+=mInp('1. Inverkehrsetzung *','mIVS',mIVS,'z.B. 03.2019');
+  h+=mInp('Kilometerstand *','mKM',mKM,'z.B. 95000');
+  h+='</div>';
+
+  // Technische Daten
+  h+='<div class=&quot;sl&quot;>Technische Daten</div>';
+  h+='<div class=&quot;card&quot; style=&quot;padding:8px 12px;cursor:default&quot;>';
+  h+='<div style=&quot;font-size:10px;color:rgba(240,244,248,.35);margin-bottom:4px&quot;>Getriebe *</div>';
+  h+='<div style=&quot;display:flex;gap:4px;flex-wrap:wrap;margin-bottom:8px&quot;>';
+  ['Manuell','Automat'].forEach(function(g){h+='<div style=&quot;background:'+(mGetriebe===g?'rgba(0,232,122,.12)':'#111720')+';border:1px solid '+(mGetriebe===g?'rgba(0,232,122,.3)':'rgba(255,255,255,.07)')+';border-radius:100px;padding:4px 10px;font-family:DM Mono,monospace;font-size:10px;color:'+(mGetriebe===g?'#00E87A':'rgba(240,244,248,.35)')+';cursor:pointer&quot; onclick=&quot;mGetriebe=\''+g+'\';render()&quot;>'+g+'</div>';});
+  h+='</div>';
+
+  h+='<div style=&quot;font-size:10px;color:rgba(240,244,248,.35);margin-bottom:4px&quot;>Treibstoff *</div>';
+  h+='<div style=&quot;display:flex;gap:4px;flex-wrap:wrap;margin-bottom:8px&quot;>';
+  [['benzin','Benzin'],['diesel','Diesel'],['hybrid_diesel_elektro','Hybrid (D/E)'],['hybrid_benzin_elektro','Hybrid (B/E)'],['mild_hybrid_diesel','Mild-H. D/E'],['mild_hybrid_benzin','Mild-H. B/E'],['plug_in_hybrid_diesel','PHEV D/E'],['plug_in_hybrid_benzin','PHEV B/E'],['elektro','Elektro'],['erdgas_cng','CNG'],['fluessiggas_lpg','LPG']].forEach(function(t){h+='<div style=&quot;background:'+(mTreibstoff===t[0]?'rgba(0,232,122,.12)':'#111720')+';border:1px solid '+(mTreibstoff===t[0]?'rgba(0,232,122,.3)':'rgba(255,255,255,.07)')+';border-radius:100px;padding:4px 10px;font-family:DM Mono,monospace;font-size:10px;color:'+(mTreibstoff===t[0]?'#00E87A':'rgba(240,244,248,.35)')+';cursor:pointer&quot; onclick=&quot;mTreibstoff=\''+t[0]+'\';render()&quot;>'+t[1]+'</div>';});
+  h+='</div>';
+
+  h+='<div style=&quot;font-size:10px;color:rgba(240,244,248,.35);margin-bottom:4px&quot;>Aufbauart *</div>';
+  h+='<div style=&quot;display:flex;gap:4px;flex-wrap:wrap&quot;>';
+  [['limousine','Limousine'],['kombi','Kombi'],['suv','SUV / Gel\u00E4ndewagen'],['cabriolet','Cabriolet'],['coupe','Coup\u00E9'],['kleinwagen','Kleinwagen'],['kompaktvan','Kompaktvan'],['pickup','Pick-up'],['bus','Bus']].forEach(function(k){h+='<div style=&quot;background:'+(mKarosserie===k[0]?'rgba(0,232,122,.12)':'#111720')+';border:1px solid '+(mKarosserie===k[0]?'rgba(0,232,122,.3)':'rgba(255,255,255,.07)')+';border-radius:100px;padding:4px 10px;font-family:DM Mono,monospace;font-size:10px;color:'+(mKarosserie===k[0]?'#00E87A':'rgba(240,244,248,.35)')+';cursor:pointer&quot; onclick=&quot;mKarosserie=\''+k[0]+'\';render()&quot;>'+k[1]+'</div>';});
+  h+='</div></div>';
+
+  // Zusatzangaben
+  h+='<div class=&quot;sl&quot;>Zusatzangaben</div>';
+  h+='<div class=&quot;card&quot; style=&quot;padding:0;overflow:hidden;cursor:default&quot;>';
+  h+='<div style=&quot;font-size:10px;color:rgba(240,244,248,.35);margin-bottom:4px;padding:8px 12px 0 12px&quot;>Antrieb *</div>';
+  h+='<div style=&quot;display:flex;gap:4px;flex-wrap:wrap;margin-bottom:8px;padding:0 12px&quot;>';
+  [['frontantrieb','Frontantrieb'],['heckantrieb','Heckantrieb'],['allrad','Allrad (4x4)']].forEach(function(a){h+='<div style=&quot;background:'+(mAntrieb===a[0]?'rgba(0,232,122,.12)':'#111720')+';border:1px solid '+(mAntrieb===a[0]?'rgba(0,232,122,.3)':'rgba(255,255,255,.07)')+';border-radius:100px;padding:4px 10px;font-family:DM Mono,monospace;font-size:10px;color:'+(mAntrieb===a[0]?'#00E87A':'rgba(240,244,248,.35)')+';cursor:pointer&quot; onclick=&quot;mAntrieb=\''+a[0]+'\';render()&quot;>'+a[1]+'</div>';});
+  h+='</div>';
+  h+='<div style=&quot;display:flex;justify-content:space-between;align-items:center;padding:12px;border-bottom:1px solid rgba(255,255,255,.07);cursor:pointer&quot; onclick=&quot;mDI=!mDI;render()&quot;><div><div style=&quot;font-size:13px;color:#F0F4F8&quot;>Direktimport</div></div><div style=&quot;width:42px;height:24px;border-radius:12px;background:'+(mDI?'#00E87A':'#243044')+';border:1px solid '+(mDI?'#00E87A':'rgba(255,255,255,.07)')+';position:relative&quot;><div style=&quot;width:18px;height:18px;border-radius:9px;background:'+(mDI?'#0A0E14':'rgba(240,244,248,.35)')+';position:absolute;top:2px;left:'+(mDI?'20':'2')+'px&quot;></div></div></div>';
+  h+=mInp('Aufbereitungskosten (CHF)','mAufbK',mAufbK,'0');
+  h+='</div>';
+
+  // Preise
+  h+='<div class=&quot;sl&quot;>Preise (manuell)</div>';
+  h+='<div class=&quot;card&quot; style=&quot;padding:0;overflow:hidden;cursor:default&quot;>';
+  h+=mInp('Einkaufspreis (CHF) *','mEP',mEP,'z.B. 18000');
+  h+=mInp('Verkaufspreis (CHF) *','mVP',mVP,'z.B. 22000');
+  h+='</div>';
+
+  // Preview
+  if(ep>0&amp;&amp;vp>0){
+    h+='<div class=&quot;sl&quot;>Vorschau</div>';
+    h+='<div class=&quot;card&quot; style=&quot;padding:0;overflow:hidden;cursor:default;border-color:rgba(0,232,122,.3)&quot;>';
+    [['Einkaufspreis',fmt(ep),'#F0F4F8'],['Verkaufspreis',fmt(vp),'#F0F4F8'],['Bruttogewinn',fmt(mg),mg>=0?'#00E87A':'#FF4D4D'],['Marge',mp+'%',mp>=0?'#00E87A':'#FF4D4D']].forEach(function(r,i,a){
+      h+='<div style=&quot;display:flex;justify-content:space-between;padding:8px 12px;border-bottom:'+(i<a.length-1?'1px solid rgba(255,255,255,.07)':'none')+'&quot;><span style=&quot;font-size:11px;color:rgba(240,244,248,.6)&quot;>'+r[0]+'</span><span style=&quot;font-size:12px;font-weight:500;color:'+r[2]+'&quot;>'+r[1]+'</span></div>';
+    });
+    h+='</div>';
+  }
+
+  h+='<div class=&quot;bp'+(ok?'':' dis')+'&quot; style=&quot;margin-top:12px&quot; onclick=&quot;'+(ok?'saveManual()':'')+'&quot;>'+(ok?'Fahrzeug speichern':'Bitte alle Pflichtfelder ausf\u00FCllen')+'</div>';
+  h+='<div style=&quot;height:40px&quot;></div></div>';
+  return h;
+}
+
+function mInp(label,varName,val,ph){
+  return '<div style=&quot;padding:8px 12px;border-bottom:1px solid rgba(255,255,255,.07)&quot;><div style=&quot;font-size:10px;color:rgba(240,244,248,.35);margin-bottom:3px&quot;>'+label+'</div><input style=&quot;background:#111720;border:1px solid rgba(255,255,255,.12);border-radius:6px;padding:6px 10px;font-family:Space Grotesk,sans-serif;font-size:13px;color:#F0F4F8;width:100%;outline:none&quot; value=&quot;'+val+'&quot; placeholder=&quot;'+ph+'&quot; oninput=&quot;'+varName+'=this.value&quot;></div>';
+}
+
+// === REPORTING TAB ===
+function renderReporting(){
+  var h='<div class=&quot;top&quot;><div class=&quot;ey&quot;>OccasionIQ</div><div class=&quot;tt&quot;>Auswertungen</div></div><div class=&quot;sb&quot;>';
+
+  // Tabs
+  h+='<div style=&quot;display:flex;gap:6px;margin-bottom:10px&quot;>';
+  [['verkauft','Verkauft'],['gekauft','Gekauft'],['bestand','Bestand']].forEach(function(t){
+    var act=rTab===t[0];
+    h+='<div style=&quot;flex:1;padding:8px;text-align:center;border-radius:6px;background:'+(act?'rgba(0,232,122,.12)':'transparent')+';border:1px solid '+(act?'rgba(0,232,122,.3)':'transparent')+';font-family:DM Mono,monospace;font-size:11px;color:'+(act?'#00E87A':'rgba(240,244,248,.35)')+';cursor:pointer&quot; onclick=&quot;rTab=\''+t[0]+'\';render()&quot;>'+t[1]+'</div>';
+  });
+  h+='</div>';
+
+  // Date filter (not for bestand)
+  if(rTab!=='bestand'){
+    h+='<div style=&quot;display:flex;align-items:flex-end;gap:6px;margin-bottom:12px&quot;>';
+    h+='<div style=&quot;flex:1&quot;><div style=&quot;font-family:DM Mono,monospace;font-size:8px;color:rgba(240,244,248,.35);margin-bottom:2px&quot;>Von</div><input id=&quot;iRVon&quot; maxlength=&quot;10&quot; style=&quot;background:#1A2332;border:1px solid rgba(255,255,255,.12);border-radius:6px;padding:6px 8px;font-family:DM Mono,monospace;font-size:12px;color:#F0F4F8;width:100%;outline:none&quot; value=&quot;'+rVon+'&quot; placeholder=&quot;TT.MM.JJJJ&quot; oninput=&quot;rVon=fmtDate(this)&quot;></div>';
+    h+='<div style=&quot;flex:1&quot;><div style=&quot;font-family:DM Mono,monospace;font-size:8px;color:rgba(240,244,248,.35);margin-bottom:2px&quot;>Bis</div><input id=&quot;iRBis&quot; maxlength=&quot;10&quot; style=&quot;background:#1A2332;border:1px solid rgba(255,255,255,.12);border-radius:6px;padding:6px 8px;font-family:DM Mono,monospace;font-size:12px;color:#F0F4F8;width:100%;outline:none&quot; value=&quot;'+rBis+'&quot; placeholder=&quot;TT.MM.JJJJ&quot; oninput=&quot;rBis=fmtDate(this)&quot;></div>';
+    h+='<div style=&quot;background:#00E87A;border-radius:6px;padding:7px 12px;color:#0A0E14;font-family:DM Mono,monospace;font-size:10px;font-weight:600;cursor:pointer;white-space:nowrap&quot; onclick=&quot;render()&quot;>Filtern</div>';
+    h+='</div>';
+  }
+
+  var vonD=parseCHDate(rVon),bisD=parseCHDate(rBis);
+  if(bisD)bisD.setHours(23,59,59);
+
+  if(rTab==='verkauft'){
+    var filt=V.filter(function(f){if(!f.verkaufsDatum)return true;var d=new Date(f.verkaufsDatum);return d>=vonD&amp;&amp;d<=bisD});
+    var n=filt.length;
+    if(!n){h+=rEmpty('Keine verkauften Fahrzeuge im Zeitraum');}
+    else{
+      var tRev=filt.reduce(function(s,f){return s+(f.effVP||f.vp||0)},0);
+      var tMg=filt.reduce(function(s,f){var ep=f.einst||f.ep||0;var vp=f.effVP||f.vp||0;return s+(vp-ep-(f.garKosten||0)-(f.aufbExtra||0))},0);
+      var tDays=filt.reduce(function(s,f){return s+(f.st||0)},0);
+      h+=mCard('Verkauft',''+n+' Fzg.','#00E87A')+mCard('Umsatz',fmt(tRev),'#00E87A');
+      h+=mCard('Gesamtgewinn',fmt(tMg),tMg>=0?'#00E87A':'#FF4D4D')+mCard('\u00D8 Gewinn',fmt(Math.round(tMg/n)),tMg>=0?'#00E87A':'#FF4D4D');
+      h+=mCard('\u00D8 Marge %',(tRev>0?Math.round((tMg/tRev)*1000)/10:0)+'%',tMg>=0?'#00E87A':'#FF4D4D')+mCard('\u00D8 Standtage',Math.round(tDays/n)+' T.','#F0F4F8');
+      h+=rListLabel('Einzelne Fahrzeuge');
+      filt.forEach(function(f){
+        var ep=f.einst||f.ep||0;var vp=f.effVP||f.vp||0;var gar=f.garKosten||0;var aufb=f.aufbExtra||0;var netto=vp-ep-gar-aufb;
+        var dt=f.verkaufsDatum?new Date(f.verkaufsDatum).toLocaleDateString('de-CH'):'-';
+        h+='<div class=&quot;card&quot; style=&quot;padding:10px;cursor:pointer&quot; onclick=&quot;openDFromReport(\''+f.id+'\',\'verkauft\')&quot;><div style=&quot;display:flex;justify-content:space-between;align-items:center;margin-bottom:3px&quot;><span style=&quot;font-family:Syne,sans-serif;font-size:13px;font-weight:700;color:#F0F4F8&quot;>'+f.mk+' '+f.md+'</span><span style=&quot;font-family:Syne,sans-serif;font-size:14px;font-weight:800;color:'+(netto>=0?'#00E87A':'#FF4D4D')+'&quot;>'+fmt(netto)+'</span></div>';
+        h+='<div style=&quot;font-family:DM Mono,monospace;font-size:9px;color:rgba(240,244,248,.35)&quot;>'+dt+' \u00B7 VP: '+fmt(vp)+' \u00B7 '+f.st+' Tage</div>';
+        if(gar>0||aufb>0)h+='<div style=&quot;font-family:DM Mono,monospace;font-size:8px;color:#FFB547;margin-top:2px&quot;>Garantie: '+fmt(gar)+' \u00B7 Aufb.: '+fmt(aufb)+'</div>';
+        h+='</div>';
+      });
+    }
+  } else if(rTab==='gekauft'){
+    var nurG=G.filter(function(f){return !f.imLager});var all=nurG.concat(L);
+    var filt=all.filter(function(f){
+      var ds=f.ankaufsDatum||f.scanDatum;if(!ds)return true;
+      var d;if(ds.indexOf('-')>=0)d=new Date(ds);else{var p=ds.split('.');d=new Date(p[2]+'-'+p[1]+'-'+p[0]);}
+      return d>=vonD&amp;&amp;d<=bisD;
+    });
+    var n=filt.length;
+    if(!n){h+=rEmpty('Keine eingekauften Fahrzeuge im Zeitraum');}
+    else{
+      var tEP=filt.reduce(function(s,f){return s+(f.ep||0)},0);
+      var tVP=filt.reduce(function(s,f){return s+(f.vp||0)},0);
+      var tSc=filt.reduce(function(s,f){return s+(f.sc||0)},0);
+      var tDy=filt.reduce(function(s,f){return s+(f.st||0)},0);
+      var gsp=tVP-tEP;var gspP=tVP>0?Math.round((gsp/tVP)*1000)/10:0;
+      h+=mCard('Eingekauft',''+n+' Fzg.','#00E87A')+mCard('Gewinnspanne',fmt(gsp)+(gspP?' ('+gspP+'%)':''),gsp>=0?'#00E87A':'#FF4D4D');
+      h+=mCard('Gesamt EP',fmt(tEP),'#F0F4F8')+mCard('Gesamt VP',fmt(tVP),'#F0F4F8');
+      h+=mCard('\u00D8 EP',fmt(Math.round(tEP/n)),'#F0F4F8')+mCard('\u00D8 VP',fmt(Math.round(tVP/n)),'#F0F4F8');
+      h+=mCard('\u00D8 Score',(Math.round(tSc/n*10)/10)+' / 10','#00E87A')+mCard('\u00D8 Standtage',Math.round(tDy/n)+' T.','#F0F4F8');
+      h+=rListLabel('Einzelne Fahrzeuge');
+      filt.forEach(function(f){
+        var sc=scCol(f.sc||5);var isG=G.indexOf(f)>=0;
+        h+='<div class=&quot;card&quot; style=&quot;padding:10px;cursor:pointer&quot; onclick=&quot;openDFromReport(\''+f.id+'\',\''+(isG?'scan':'lager')+'\')&quot;><div style=&quot;display:flex;justify-content:space-between;align-items:center;margin-bottom:3px&quot;><span style=&quot;font-family:Syne,sans-serif;font-size:13px;font-weight:700;color:#F0F4F8&quot;>'+f.mk+' '+f.md+'</span><span style=&quot;font-family:Syne,sans-serif;font-size:14px;font-weight:800;color:'+sc[0]+'&quot;>'+(f.sc||0).toFixed(1)+'</span></div>';
+        h+='<div style=&quot;font-family:DM Mono,monospace;font-size:9px;color:rgba(240,244,248,.35)&quot;>EP: '+fmt(f.ep)+' \u00B7 VP: '+fmt(f.vp)+' \u00B7 '+(f.st||0)+' T.'+(f.source==='manual'?' \u00B7 Manuell':'')+'</div></div>';
+      });
+    }
+  } else {
+    var n=L.length;
+    if(!n){h+=rEmpty('Kein Bestand');}
+    else{
+      var tDy=L.reduce(function(s,f){return s+(f.st||0)},0);
+      var tMg=L.reduce(function(s,f){return s+(f.mg||0)},0);
+      var al=L.filter(function(f){return f.st>=60}).length;
+      var o60=L.filter(function(f){return f.st>=60&amp;&amp;f.st<90}).length;
+      var o90=L.filter(function(f){return f.st>=90}).length;
+      h+=mCard('Im Lager',''+n+' Fzg.','#00E87A')+mCard('\u00D8 Standtage',Math.round(tDy/n)+' T.',tDy/n>60?'#FF4D4D':'#F0F4F8');
+      h+=mCard('Marge-Potenzial',fmt(tMg),'#00E87A')+mCard('Alerts',''+al,al>0?'#FF4D4D':'#00E87A');
+      h+=mCard('> 60 Tage',''+o60,o60>0?'#FFB547':'#00E87A')+mCard('> 90 Tage',''+o90,o90>0?'#FF4D4D':'#00E87A');
+      h+=rListLabel('Einzelne Fahrzeuge');
+      L.forEach(function(f){
+        var stc=stCol(f.st);var epRef=f.einst||f.ep;var mg=f.vp-epRef;
+        h+='<div class=&quot;card&quot; style=&quot;padding:10px;cursor:pointer;border-color:'+((f.st>=60)?stc[2]:'rgba(255,255,255,.07)')+'&quot; onclick=&quot;openDFromReport(\''+f.id+'\',\'lager\')&quot;><div style=&quot;display:flex;justify-content:space-between;align-items:center;margin-bottom:3px&quot;><span style=&quot;font-family:Syne,sans-serif;font-size:13px;font-weight:700;color:#F0F4F8&quot;>'+f.mk+' '+f.md+'</span><span style=&quot;font-family:Syne,sans-serif;font-size:14px;font-weight:800;color:'+(mg>=0?'#00E87A':'#FF4D4D')+'&quot;>'+fmt(mg)+'</span></div>';
+        h+='<div style=&quot;font-family:DM Mono,monospace;font-size:9px;color:rgba(240,244,248,.35)&quot;>'+f.st+' Tage \u00B7 EP: '+fmt(epRef)+' \u00B7 VP: '+fmt(f.vp)+'</div></div>';
+      });
+    }
+  }
+  h+='</div>';
+  return h;
+}
+
+function mCard(label,value,color){
+  return '<div style=&quot;display:inline-block;width:calc(50% - 4px);vertical-align:top;background:#1A2332;border:1px solid rgba(255,255,255,.07);border-radius:10px;padding:10px;margin-bottom:6px;margin-right:4px&quot;><div style=&quot;font-family:DM Mono,monospace;font-size:8px;color:rgba(240,244,248,.35);text-transform:uppercase;margin-bottom:4px&quot;>'+label+'</div><div style=&quot;font-family:Syne,sans-serif;font-size:18px;font-weight:800;color:'+(color||'#F0F4F8')+'&quot;>'+value+'</div></div>';
+}
+function rEmpty(t){return '<div style=&quot;text-align:center;padding:30px;color:rgba(240,244,248,.35)&quot;><div style=&quot;font-size:28px;margin-bottom:8px&quot;>\uD83D\uDCCA</div><div style=&quot;font-size:12px&quot;>'+t+'</div></div>';}
+function rListLabel(t){return '<div style=&quot;font-family:DM Mono,monospace;font-size:8px;color:rgba(240,244,248,.35);text-transform:uppercase;margin-top:12px;margin-bottom:6px&quot;>'+t+'</div>';}
+function openDFromReport(id,mode){
+  var lists={verkauft:V,scan:G,lager:L};
+  var list=lists[mode]||L.concat(G).concat(V);
+  var c=list.find(function(f){return f.id===id});
+  if(!c){c=L.concat(G).concat(V).find(function(f){return f.id===id});}
+  if(c){sel=Object.assign({},c);sel._mode=mode==='verkauft'?'lager':mode;vw='det';render();}
+}
+
+// Live updates without full re-render
+function updBtn(){
+  var ok=sIVS.length>=4&amp;&amp;parseInt(sKM)>0;
+  var el=document.getElementById('btnET');
+  if(el&amp;&amp;sSt<2) el.innerHTML='<div class=&quot;bp'+(ok?'':' dis')+'&quot; onclick=&quot;'+(ok?'loadET()':'')+'&quot; style=&quot;margin-top:8px&quot;>'+(ok?'Eurotax-Daten laden':'Bitte Pflichtfelder ausf\u00FCllen')+'</div>';
+}
+function updPrev(){
+  if(!sApi||sSt<2)return;
+  var co={mk:sApi.mk,md:sApi.md,i4:sApi.i4,ak_key:sApi.ak_key,eEP:sApi.eEP,eVP:sApi.eVP,aufbK:parseInt(sKo)||0,di:sDI};
+  var pr=calc(co,SET);
+  var el=document.getElementById('pvBox');
+  if(el)el.innerHTML=prevRows(pr);
+}
+function updDIT(){
+  var el=document.getElementById('diT');
+  if(el)el.outerHTML='<div id=&quot;diT&quot; style=&quot;width:42px;height:24px;border-radius:12px;background:'+(sDI?'#00E87A':'#243044')+';border:1px solid '+(sDI?'#00E87A':'rgba(255,255,255,.07)')+';position:relative&quot;><div style=&quot;width:18px;height:18px;border-radius:9px;background:'+(sDI?'#0A0E14':'rgba(240,244,248,.35)')+';position:absolute;top:2px;left:'+(sDI?'20':'2')+'px&quot;></div></div>';
+}
+function updateEinst(v){
+  if(!sel)return;
+  var n=parseInt(v)||0;
+  sel.einst=n;
+  var epRef=n>0?n:sel.ep;
+  var gw=sel.vp-epRef;
+  var gwp=sel.vp>0?Math.round((gw/sel.vp)*1000)/10:0;
+  var d=document.getElementById('gwV');if(d)d.innerHTML=fmt(gw);
+  var p=document.getElementById('gwP');if(p)p.innerHTML=(gw>=0?'+':'')+gwp+'%';
+  var s=document.getElementById('gwS');if(s)s.innerHTML=n>0?'Basierend auf Einstandspreis':'Basierend auf Empf. EP';
+}
+function saveEinst(){
+  if(!sel)return;
+  var el=document.getElementById('einstI');
+  var n=el?parseInt(el.value)||0:0;
+  var i=L.findIndex(function(f){return f.id===sel.id});
+  if(i>=0) L[i].einst=n;
+  sel.einst=n;
+  // Re-render to show saved state + update card in lager
+  vw='det';render();
+}
+function updateNVP(){
+  var el=document.getElementById('nvpI');if(el)newVP=parseInt(el.value)||0;
+  if(!sel)return;
+  var epRef=(sel.einst>0)?sel.einst:sel.ep;
+  var gA=sel.vp-epRef,gN=newVP-epRef;
+  var g=document.getElementById('prGew');
+  if(g)g.innerHTML=gewinnBoxes(gA,gN);
+}
+
+render();
+</script>
+</body>
+</html>
+" style="width:390px;height:740px;border:3px solid #243044;border-radius:36px;box-shadow:0 40px 80px rgba(0,0,0,.5),0 0 0 1px rgba(255,255,255,.05);background:#0A0E14" loading="lazy"></iframe>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- CTA -->
+<section class="cta" id="kontakt">
+  <div class="section-inner">
+    <h2 class="cta-title fade-up">Bereit f&uuml;r <span style="color:var(--green)">OccasionIQ</span>?</h2>
+    <p class="cta-sub fade-up">Hinterlasst eure E-Mail-Adresse und wir melden uns f&uuml;r eine pers&ouml;nliche Demo.</p>
+    <div class="cta-form fade-up delay-1">
+      <input type="email" class="cta-input" placeholder="name@garage.ch">
+      <button class="btn-primary" onclick="alert('Vielen Dank! Wir melden uns.')">Absenden</button>
+    </div>
+    <div style="margin-top:24px;font-size:13px;color:var(--text3)" class="fade-up delay-2">
+      Verf&uuml;gbar unter <strong style="color:var(--text2)">occasioniq.ch</strong> &middot; <strong style="color:var(--text2)">occasioniq.de</strong> &middot; <strong style="color:var(--text2)">occasioniq.app</strong>
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <div class="footer-inner">
+    <div class="logo" style="font-size:16px">Occasion<span>IQ</span></div>
+    <div class="footer-links">
+      <a href="#features">Features</a>
+      <a href="#pricing">Pricing</a>
+      <a href="#kontakt">Kontakt</a>
+    </div>
+    <div class="footer-copy">&copy; 2025 OccasionIQ. Swiss Made.</div>
+  </div>
+</footer>
+
+<script>
+// Nav scroll effect
+window.addEventListener('scroll',function(){
+  document.getElementById('nav').classList.toggle('scrolled',window.scrollY>50);
+});
+
+// Fade-in on scroll
+var obs=new IntersectionObserver(function(entries){
+  entries.forEach(function(e){if(e.isIntersecting)e.target.classList.add('visible')});
+},{threshold:0.1,rootMargin:'0px 0px -40px 0px'});
+document.querySelectorAll('.fade-up').forEach(function(el){obs.observe(el)});
+</script>
+</body>
+</html>
